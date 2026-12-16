@@ -122,8 +122,19 @@ def duration_of(path):
 # ---------- Shorts ----------
 
 def _hook_lines(text, width=16):
+    """Wrap hook text into <=3 lines of similar length (no lonely last word)."""
     text = (text or "").strip().upper()
-    return textwrap.wrap(text, width)[:3] if text else []
+    if not text:
+        return []
+    lines = textwrap.wrap(text, width)
+    n = len(lines)
+    if n > 1:
+        for w in range(-(-len(text) // n), width + 1):  # narrowest width that still fits in n lines
+            cand = textwrap.wrap(text, w)
+            if len(cand) == n:
+                lines = cand
+                break
+    return lines[:3]
 
 
 def render_short(src, info, short, out_mp4):

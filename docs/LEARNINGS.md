@@ -17,3 +17,25 @@ Format: date · stream/game · length · what worked · what was wrong · change
   Real gameplay will be slower; expect roughly 1-2× realtime for 1080p60.
 - Not yet validated on a real stream. **First real stream: review every candidate carefully and
   record per-game false positives here.**
+
+### 2026-12-16 · GTA VI 2026-12-16 · 58 min, 720p30 · story missions + pawn-shop robberies
+- Analysis + 74 review sheets in 40 s; full render (10:49 long + 5 Shorts) in ~4 min at 720p30.
+- **Radio music fooled the scorer.** Driving with the car radio on scored highest (rank 1 was plain
+  driving). Quick check that worked: onset-envelope autocorrelation peak at 0.3-1.2 s lag
+  ("beat strength"): driving with radio 0.35-0.40, on-foot gameplay 0.08-0.15. Driving was also
+  8-10 dB louder. → TODO: add a `music` penalty feature (beat strength > ~0.3 over 10 s) for
+  gta/racing profiles, so the auto-pick stops rewarding radio.
+- What the scorer missed / under-ranked: the best moments (Lambo flip 12:36, lowrider crash 16:51,
+  fistfight 54:55) were mid/low rank because they're short spikes next to loud radio driving.
+  Robberies (on foot, quieter) are the real content of GTA streams; review must hunt for them.
+- False positives: map/menu screens (pause map with radio), phone apps, story dialogue under the
+  bridge, walking with duffel bags. Weapon-wheel blur overlays appear inside robbery clips; tolerable
+  in long form, avoid in Shorts.
+- Only ~10.5 min of real action in a 58-min stream; long video kept at 10:49 rather than padding.
+  Rule of thumb: expect ~18-25 % of a GTA stream to be highlight-worthy.
+- Review approach that worked: add manual candidates (`"manual": true`, ids m01…) with exact
+  start/end + chapter names, set all auto candidates keep=false. Continuous 60-80 s robbery
+  sequences read better than chopped 14 s pieces.
+- Shorts hook text: wrap now balances lines (no lone last word). Source was 720p, so Shorts are
+  upscaled/soft; asked owner to download 1080p next time.
+- Owner reminded: GTA VI Settings → Audio → Mute Licensed Music before streaming.
