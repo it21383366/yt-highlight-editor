@@ -138,3 +138,29 @@ text bad"). This replaces the editing approach in EDITING_RULES.md once the owne
 - https://blog.eklipse.gg/basic-knowledge/common-vertical-video-mistakes-streamers-fix.html
 - https://www.videomaker.com/?p=86632 ; https://www.wochit.com/blog/3-mistakes-avoid-using-text-videos/
 - https://lyger.github.io/scripts/guides/subtitling.html
+
+## v3: owner wants a *produced* edit (2026-12-16)
+Owner feedback on v2: "you just cut and added simple text; I need a good edit: transitions,
+animations, motion." So the house style is now **produced gameplay edits**, built with `hl/edit.py`
+(EDL renderer) + `hl/sfx.py` (synthesised SFX, no copyrighted samples).
+
+### Effects toolkit and when to use it (research-backed: speed ramps into payoffs, zoom/whip
+transitions with motion blur, layered whoosh/impact SFX under every move, pop-in text ~0.3-0.5 s,
+freeze frame / slow-mo replay for the key moment; and restraint so effects stay meaningful)
+| Effect | EDL | Use for |
+|---|---|---|
+| Speed-up | `speed: 1.3-1.8` | travel, lockpicking, looting: anything repetitive |
+| Slow-mo (motion interpolated, audio pitched down + "slowdown" SFX) | `speed: 0.5-0.6` | the single best beat of a sequence (shot, jump, crash) |
+| Punch-in zoom (+impact SFX) | `fx punch` | reveals, hits, a character entering |
+| Camera shake (+boom) | `fx shake` | gunshots, crashes, landings |
+| Slow push-in | `fx push` | calm establishing shots, title shots |
+| Zoom transition (blur + whoosh) | `tin: zoom` | jumping forward in time inside a scene |
+| Whip transition (directional blur + panned whoosh) | `tin: whip_l / whip_r` | moving to a new place/room |
+| Flash (+impact) | `tin: flash` | after a teaser, into a title, into a freeze |
+| Glitch (RGB split + glitch SFX) | `tin: glitch` | after violence/chaos, sparingly |
+| Mission title (slide-in + accent bar) | `title kind mission` | start of every activity/chapter |
+| Freeze + "complete" card (riser + boom) | `freeze` + `title kind complete` | end of an activity |
+| Pop caption | `title kind pop` | Shorts hook, ≤ 5 words, 2 lines max |
+Rules: max one slow-mo per sequence; max ~1 transition effect per 5-8 s; plain cuts inside
+continuous action; cold open = 2-3 s slow-mo teaser of the best beat, then flash to the title.
+Long videos are output at 1920x1080 (upscaled from 720p sources) for better YouTube encoding.

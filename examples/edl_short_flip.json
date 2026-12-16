@@ -1,0 +1,6 @@
+{"format":"short","end_fade":false,"pieces":[
+ {"start":755.0,"end":757.6,"tin":"cut","cx":0.5,"fx":[{"type":"punch","at":757.2,"amount":0.08,"dur":0.6}],"title":{"kind":"pop","text":"Insurance won't cover this","at":0.05,"dur":2.4}},
+ {"start":757.6,"end":762.4,"speed":0.5,"tin":"cut","xf":0.04,"cx":0.5,"fx":[{"type":"push","amount":0.1}]},
+ {"start":762.4,"end":767.0,"tin":"cut","xf":0.04,"cx":0.5,"fx":[{"type":"punch","at":763.0,"amount":0.14,"dur":0.8},{"type":"shake","at":763.1,"amp":22,"dur":0.7}]},
+ {"start":767.0,"end":772.5,"tin":"cut","cx":0.5}
+]}

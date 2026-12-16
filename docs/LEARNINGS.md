@@ -39,3 +39,12 @@ Format: date · stream/game · length · what worked · what was wrong · change
 - Shorts hook text: wrap now balances lines (no lone last word). Source was 720p, so Shorts are
   upscaled/soft; asked owner to download 1080p next time.
 - Owner reminded: GTA VI Settings → Audio → Mute Licensed Music before streaming.
+
+### 2026-12-16 · owner feedback round 2-3
+- v1 (detector chunks + captions) rejected: radio music cut mid-song, ugly text, no shape.
+- v2 (clean story cut, crossfades, no text) rejected as "just cutting": owner wants a produced edit.
+- v3 engine built (`hl/edit.py`, `hl/sfx.py`): EDL-driven speed ramps, punch/shake/push, zoom/whip/
+  flash/glitch transitions with blur, cinematic grade, ASS animated titles (Lato Black + pink accent),
+  freeze-frame end card, synthesised SFX mixed under game audio, audio crossfades in numpy.
+  Sample (Pawn Stash robbery, 75 s) rendered in ~75 s in the VM. Shorts caption must wrap to 2 lines.
+- Mission title must sit above the minimap (y ≈ 0.64 H), not bottom-left.
