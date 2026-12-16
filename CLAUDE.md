@@ -11,6 +11,8 @@ my style; follow what the YouTube audience and algorithm need."* So you decide p
 titles. You still follow the rules in `docs/`. They exist so results stay consistent across sessions.
 
 ## Read these first (in order)
+0. `docs/PRODUCTION_SYSTEM_PLAN.md`: current architecture, what is DONE/BUILT/PLANNED, roadmap.
+   `docs/EDITING_RESEARCH.md`: research + house editing style (v3 produced edits).
 1. `docs/WORKFLOW.md`: the exact per-stream procedure. Follow it step by step.
 2. `docs/YOUTUBE_STANDARDS.md`: what the algorithm and policies require (with sources).
 3. `docs/EDITING_RULES.md`: how to judge, order and package clips.
@@ -61,7 +63,10 @@ or anything else (falls back to `default`). Aliases are in `config/profiles.json
   and titles. Auto-picks alone are not good enough and risk "repetitive/templated" monetization flags.
 - Every Short < 60 s (code hard-caps 58 s). Hook text unique per Short, ≤ 6 words.
 - Every long video gets unique, specific chapter names and titles. No copy-paste between streams.
-- Do not add background music. Game audio is the content, and added music invites Content ID claims.
+- Do not add background music unless the owner approves it; if approved, only YouTube Audio Library tracks with licence noted.
+- No graphic violence (shootings, blood) in the first 8 s of a video or in thumbnails (YouTube Sept-2026 ad rules).
+- Rockstar policy: no cutscene-only or plot-spoiler compilations; keep story cuts gameplay-led.
+- Effects must have a purpose: hard cuts by default, effect transitions sparingly (see EDITING_RESEARCH v3).
 - Warn the owner when a stream contains licensed in-game music (GTA radio, Forza/GT7 soundtrack).
 - Keep the owner informed in plain language; they are not a developer.
 - End of session: update `docs/LEARNINGS.md`, commit, push.
