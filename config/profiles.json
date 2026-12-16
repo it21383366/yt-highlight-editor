@@ -1,69 +1,253 @@
 {
   "_doc": "Per-game detection tuning. Every profile inherits 'default' and overrides what it lists. Times in seconds. Weights multiply robust z-scores of each signal (see docs/GAME_PROFILES.md). Tune from real results and log the change in docs/LEARNINGS.md.",
   "aliases": {
-    "gta5": "gta", "gtav": "gta", "gta v": "gta", "gta6": "gta", "gtavi": "gta", "gta vi": "gta",
-    "gt7": "racing", "gran turismo 7": "racing", "forza": "racing", "forza5": "racing", "forza horizon 5": "racing", "fh5": "racing",
-    "re": "horror", "resident evil": "horror", "re4": "horror", "re2": "horror", "re village": "horror",
+    "gta5": "gta",
+    "gtav": "gta",
+    "gta v": "gta",
+    "gta6": "gta",
+    "gtavi": "gta",
+    "gta vi": "gta",
+    "gt7": "racing",
+    "gran turismo 7": "racing",
+    "forza": "racing",
+    "forza5": "racing",
+    "forza horizon 5": "racing",
+    "fh5": "racing",
+    "re": "horror",
+    "resident evil": "horror",
+    "re4": "horror",
+    "re2": "horror",
+    "re village": "horror",
     "mc": "minecraft",
     "valo": "valorant",
-    "cod": "shooter", "apex": "shooter", "fortnite": "shooter", "cs2": "shooter", "pubg": "shooter"
+    "cod": "shooter",
+    "apex": "shooter",
+    "fortnite": "shooter",
+    "cs2": "shooter",
+    "pubg": "shooter"
   },
   "profiles": {
     "default": {
       "label": "Gameplay",
-      "pre": 7, "post": 5, "min_clip": 8, "max_clip": 40, "merge_gap": 8,
-      "short_pre": 4, "short_post": 6, "short_min": 18, "short_max": 45,
-      "short_layout": "blurfill", "short_zoom": 1.3,
-      "weights": {"loud": 1.0, "rise": 0.7, "flux": 0.8, "dens": 0.8, "lf": 0.4, "hf": 0.2, "vis": 0.4},
-      "dead": {"min_secs": 20, "vis_diff_max": 1.5, "dark_max": 18, "silence_db": -50},
-      "tags": ["gaming", "gameplay", "highlights", "no commentary"]
+      "pre": 7,
+      "post": 5,
+      "min_clip": 8,
+      "max_clip": 40,
+      "merge_gap": 8,
+      "short_pre": 4,
+      "short_post": 6,
+      "short_min": 18,
+      "short_max": 45,
+      "short_layout": "blurfill",
+      "short_zoom": 1.3,
+      "weights": {
+        "loud": 1.0,
+        "rise": 0.7,
+        "flux": 0.8,
+        "dens": 0.8,
+        "lf": 0.4,
+        "hf": 0.2,
+        "vis": 0.4
+      },
+      "dead": {
+        "min_secs": 20,
+        "vis_diff_max": 1.5,
+        "dark_max": 18,
+        "silence_db": -50
+      },
+      "tags": [
+        "gaming",
+        "gameplay",
+        "highlights",
+        "no commentary"
+      ],
+      "music_penalty": 2.0
     },
     "valorant": {
       "label": "Valorant",
-      "pre": 6, "post": 4, "min_clip": 8, "max_clip": 35, "merge_gap": 6,
-      "short_pre": 3, "short_post": 4, "short_min": 15, "short_max": 35,
-      "short_layout": "blurfill", "short_zoom": 1.45,
-      "weights": {"loud": 0.8, "rise": 0.6, "flux": 1.0, "dens": 1.3, "lf": 0.3, "hf": 0.6, "vis": 0.3},
-      "dead": {"min_secs": 15},
-      "tags": ["valorant", "valorant highlights", "valorant clips", "valorant gameplay", "fps"]
+      "pre": 6,
+      "post": 4,
+      "min_clip": 8,
+      "max_clip": 35,
+      "merge_gap": 6,
+      "short_pre": 3,
+      "short_post": 4,
+      "short_min": 15,
+      "short_max": 35,
+      "short_layout": "blurfill",
+      "short_zoom": 1.45,
+      "weights": {
+        "loud": 0.8,
+        "rise": 0.6,
+        "flux": 1.0,
+        "dens": 1.3,
+        "lf": 0.3,
+        "hf": 0.6,
+        "vis": 0.3
+      },
+      "dead": {
+        "min_secs": 15
+      },
+      "tags": [
+        "valorant",
+        "valorant highlights",
+        "valorant clips",
+        "valorant gameplay",
+        "fps"
+      ]
     },
     "shooter": {
       "label": "FPS",
-      "pre": 6, "post": 4, "min_clip": 8, "max_clip": 35, "merge_gap": 6,
-      "short_pre": 3, "short_post": 4, "short_min": 15, "short_max": 35, "short_zoom": 1.45,
-      "weights": {"loud": 0.8, "rise": 0.6, "flux": 1.0, "dens": 1.3, "lf": 0.5, "hf": 0.5, "vis": 0.3},
-      "tags": ["fps", "gameplay", "highlights", "clutch"]
+      "pre": 6,
+      "post": 4,
+      "min_clip": 8,
+      "max_clip": 35,
+      "merge_gap": 6,
+      "short_pre": 3,
+      "short_post": 4,
+      "short_min": 15,
+      "short_max": 35,
+      "short_zoom": 1.45,
+      "weights": {
+        "loud": 0.8,
+        "rise": 0.6,
+        "flux": 1.0,
+        "dens": 1.3,
+        "lf": 0.5,
+        "hf": 0.5,
+        "vis": 0.3
+      },
+      "tags": [
+        "fps",
+        "gameplay",
+        "highlights",
+        "clutch"
+      ]
     },
     "gta": {
       "label": "GTA",
-      "pre": 8, "post": 6, "min_clip": 10, "max_clip": 45, "merge_gap": 10,
-      "short_pre": 4, "short_post": 7, "short_min": 20, "short_max": 50,
-      "weights": {"loud": 1.0, "rise": 0.9, "flux": 0.7, "dens": 0.8, "lf": 0.8, "hf": 0.2, "vis": 0.6},
-      "tags": ["gta", "gta gameplay", "gta funny moments", "gta highlights", "rockstar"]
+      "pre": 8,
+      "post": 6,
+      "min_clip": 10,
+      "max_clip": 45,
+      "merge_gap": 10,
+      "short_pre": 4,
+      "short_post": 7,
+      "short_min": 20,
+      "short_max": 50,
+      "weights": {
+        "loud": 1.0,
+        "rise": 0.9,
+        "flux": 0.7,
+        "dens": 0.8,
+        "lf": 0.8,
+        "hf": 0.2,
+        "vis": 0.6
+      },
+      "tags": [
+        "gta",
+        "gta gameplay",
+        "gta funny moments",
+        "gta highlights",
+        "rockstar"
+      ],
+      "music_penalty": 3.0
     },
     "racing": {
       "label": "Racing",
-      "pre": 6, "post": 6, "min_clip": 10, "max_clip": 40, "merge_gap": 10,
-      "short_pre": 4, "short_post": 6, "short_min": 18, "short_max": 45, "short_zoom": 1.25,
-      "weights": {"loud": 0.5, "rise": 1.1, "flux": 1.0, "dens": 0.6, "lf": 0.6, "hf": 0.3, "vis": 0.8},
-      "dead": {"min_secs": 25},
-      "tags": ["racing", "sim racing", "gran turismo 7", "forza horizon 5", "racing games"]
+      "pre": 6,
+      "post": 6,
+      "min_clip": 10,
+      "max_clip": 40,
+      "merge_gap": 10,
+      "short_pre": 4,
+      "short_post": 6,
+      "short_min": 18,
+      "short_max": 45,
+      "short_zoom": 1.25,
+      "weights": {
+        "loud": 0.5,
+        "rise": 1.1,
+        "flux": 1.0,
+        "dens": 0.6,
+        "lf": 0.6,
+        "hf": 0.3,
+        "vis": 0.8
+      },
+      "dead": {
+        "min_secs": 25
+      },
+      "tags": [
+        "racing",
+        "sim racing",
+        "gran turismo 7",
+        "forza horizon 5",
+        "racing games"
+      ],
+      "music_penalty": 2.5
     },
     "horror": {
       "label": "Resident Evil",
-      "pre": 8, "post": 6, "min_clip": 10, "max_clip": 45, "merge_gap": 10,
-      "short_pre": 6, "short_post": 6, "short_min": 20, "short_max": 45,
-      "weights": {"loud": 0.8, "rise": 1.6, "flux": 0.7, "dens": 0.7, "lf": 0.6, "hf": 0.2, "vis": 0.4},
-      "dead": {"min_secs": 30, "dark_max": 8},
-      "tags": ["resident evil", "horror games", "resident evil gameplay", "survival horror", "jump scare"]
+      "pre": 8,
+      "post": 6,
+      "min_clip": 10,
+      "max_clip": 45,
+      "merge_gap": 10,
+      "short_pre": 6,
+      "short_post": 6,
+      "short_min": 20,
+      "short_max": 45,
+      "weights": {
+        "loud": 0.8,
+        "rise": 1.6,
+        "flux": 0.7,
+        "dens": 0.7,
+        "lf": 0.6,
+        "hf": 0.2,
+        "vis": 0.4
+      },
+      "dead": {
+        "min_secs": 30,
+        "dark_max": 8
+      },
+      "tags": [
+        "resident evil",
+        "horror games",
+        "resident evil gameplay",
+        "survival horror",
+        "jump scare"
+      ]
     },
     "minecraft": {
       "label": "Minecraft",
-      "pre": 8, "post": 6, "min_clip": 10, "max_clip": 50, "merge_gap": 12,
-      "short_pre": 5, "short_post": 7, "short_min": 20, "short_max": 50, "short_zoom": 1.2,
-      "weights": {"loud": 1.0, "rise": 1.2, "flux": 0.8, "dens": 0.6, "lf": 0.7, "hf": 0.2, "vis": 0.5},
-      "dead": {"min_secs": 30},
-      "tags": ["minecraft", "minecraft survival", "minecraft gameplay", "minecraft moments"]
+      "pre": 8,
+      "post": 6,
+      "min_clip": 10,
+      "max_clip": 50,
+      "merge_gap": 12,
+      "short_pre": 5,
+      "short_post": 7,
+      "short_min": 20,
+      "short_max": 50,
+      "short_zoom": 1.2,
+      "weights": {
+        "loud": 1.0,
+        "rise": 1.2,
+        "flux": 0.8,
+        "dens": 0.6,
+        "lf": 0.7,
+        "hf": 0.2,
+        "vis": 0.5
+      },
+      "dead": {
+        "min_secs": 30
+      },
+      "tags": [
+        "minecraft",
+        "minecraft survival",
+        "minecraft gameplay",
+        "minecraft moments"
+      ]
     }
   }
 }

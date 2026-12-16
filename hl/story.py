@@ -83,7 +83,7 @@ def loudnorm_wav(in_wav, out_wav):
     r = run(["ffmpeg", "-hide_banner", "-i", in_wav, "-af", f"loudnorm={LOUD}:print_format=json", "-f", "null", "-"])
     m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0))
     af = (f"loudnorm={LOUD}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
-          f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000,aformat=channel_layouts=stereo")
+          f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000,alimiter=limit=0.7:attack=3:release=60:level=false,aformat=channel_layouts=stereo")
     run(["ffmpeg", "-v", "error", "-y", "-i", in_wav, "-af", af, "-c:a", "pcm_s16le", out_wav])
 
 

@@ -103,12 +103,26 @@ def build_score(audio, video, duration, prof):
     # absolute silence only (muted / paused / no game audio); steady ambience is NOT dead time
     silent = _moving((np.nan_to_num(rms, nan=-90) < d["silence_db"]).astype(float), int(10 / GRID)) > 0.9
     dead = static | dark | silent
+    extra = video.get("_extra", {}) if isinstance(video, dict) else {}
+    ui = np.zeros(n, bool)
+    music = np.zeros(n, bool)
+    if "u" in extra:
+        from .detect import ui_flags
+        u = extra["u"]
+        f = ui_flags(u, prof).astype(float)
+        idx = np.clip(np.searchsorted(u["t"], t, side="right") - 1, 0, len(u["t"]) - 1)
+        ui = f[idx] > 0
+    if "m" in extra:
+        from .detect import music_mask
+        music = music_mask(extra["m"], t)
+    dead = dead | ui
     score = np.where(dead, score - 6, score)
+    score = np.where(music, score - prof.get("music_penalty", 2.0), score)
 
     smooth = _moving(score, 4)      # 2 s
     activity = _moving(score, 12)   # 6 s
     return {"t": t, "score": smooth, "activity": activity, "dead": dead, "feats": feats,
-            "dead_share": float(dead.mean())}
+            "dead_share": float(dead.mean()), "ui": ui, "music": music, "music_share": float(music.mean())}
 
 
 def find_candidates(sc, duration, prof, max_total):

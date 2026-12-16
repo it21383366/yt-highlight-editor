@@ -48,3 +48,27 @@ Format: date · stream/game · length · what worked · what was wrong · change
   freeze-frame end card, synthesised SFX mixed under game audio, audio crossfades in numpy.
   Sample (Pawn Stash robbery, 75 s) rendered in ~75 s in the VM. Shorts caption must wrap to 2 lines.
 - Mission title must sit above the minimap (y ≈ 0.64 H), not bottom-left.
+
+### 2026-12-17 · v4 pipeline: concept → planner → render → QC → independent review (GTA VI 2026-12-16)
+- Pipeline now: storyboard pages (`hl/dossier.py`) → hand-written `4_Review/<name>/v4/concept.json`
+  (hook + sequences + ending) → `hl/planner.py` builds the EDL → `hl/edit.py` renders (resumable,
+  content-hash piece cache, so small concept edits re-render only changed pieces) → `hl/qc.py` →
+  contact sheets → independent reviewer subagent with a 100-point rubric. Publish bar = 85.
+- Score history for this stream: v4 58 → v5 69 → v6 76 → v7 80 → v8 81 → v9 85 (publish, 3:05).
+- What moved the score most:
+  1. Never show the same moment twice (hook flip was replayed in full a minute later).
+  2. Cut everything that is walking, parked cars, office wandering, repeated beatings: aim ~20-35 s per robbery.
+  3. A running tally gives repetitive missions progress. Read it from the HUD (crop top-right at full res),
+     never invent numbers. Here: Cash $2,316 → $3,634 → $4,313 → fenced $10,697.
+  4. End on a strong action frame (Jason vaulting a wall with both bags), not walking; end card on a dark band, 3.6 s.
+  5. Fewer music beds (4 + sting in 3 min); group adjacent sequences with `music_group`.
+- Bugs found by review and fixed in code:
+  - A section title silently replaced the caption on the same clip → titles now move to the first piece ≥3.6 s.
+  - CAPTION_GAP 40 s dropped real beats → 10 s; tally captions use `"caption_force": true` to bypass it.
+  - A caption on a clip shorter than ~2 s at high speed is dropped → slow the clip or move the caption.
+  - Source fades/menus at clip edges (e.g. 807.0 dark, 547 map) → check brightness of first/last second.
+  - Mission titles/pop captions need a soft dark backdrop to read over busy shops.
+- The reviewer samples every 3 s and can miss a 2.8 s caption. Verify by grabbing a frame at each
+  caption's exact time (see caps_v9.jpg approach) and hand that to the reviewer.
+- Shorts: never open on violence (fight Short replaced by "Two bags. No car." escape). Trim parked/idle
+  seconds hard; an 11.5 s Short is fine.

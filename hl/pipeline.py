@@ -68,8 +68,11 @@ def stage_features(name, budget):
     src, dur = src_path(j), j["probe"]["duration"]
     fdir = wd(name) / "features"
     fdir.mkdir(exist_ok=True)
+    from . import detect
     for kind, chunk, fn, est in (("a", analyze.AUDIO_CHUNK, analyze.audio_chunk, 25),
-                                 ("v", analyze.VIDEO_CHUNK, analyze.video_chunk, 40)):
+                                 ("v", analyze.VIDEO_CHUNK, analyze.video_chunk, 40),
+                                 ("m", 1800, detect.music_chunk, 20),
+                                 ("u", 900, detect.ui_chunk, 60)):
         for i, t0 in enumerate(np.arange(0, dur, chunk)):
             out = fdir / f"{kind}_{i:04d}.npz"
             if out.exists():
@@ -100,6 +103,12 @@ def _load_features(name, dur):
         for k in vid:
             vid[k].append(z[k])
     vid = {k: np.concatenate(v) if v else np.zeros(0) for k, v in vid.items()}
+    extra = {}
+    for kind in ("m", "u"):
+        parts = [dict(np.load(p)) for p in sorted(fdir.glob(f"{kind}_*.npz"))]
+        if parts:
+            extra[kind] = {k: np.concatenate([q[k] for q in parts]) for k in parts[0]}
+    vid["_extra"] = extra
     return audio, vid
 
 
@@ -117,7 +126,7 @@ def stage_plan(name, budget):
     np.savez(d / "score.npz", t=sc["t"], score=sc["score"], dead=sc["dead"])
     cands = find_candidates(sc, dur, prof, max_total=target[1] * 2.2)
     plan = {"name": name, "game": j["game"], "profile": prof["profile_key"], "probe": j["probe"],
-            "approved": False, "dead_share": round(sc["dead_share"], 3), "candidates": cands,
+            "approved": False, "dead_share": round(sc["dead_share"], 3), "music_share": round(sc.get("music_share", 0), 3), "candidates": cands,
             "cold_open": {"enabled": True, "text": ""},
             "endcard": {"enabled": True, "seconds": 15},
             "long": {"titles": [], "description": "", "tags": prof.get("tags", [])},

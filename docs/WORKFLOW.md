@@ -59,3 +59,16 @@ Outputs: `2_Long Videos/<name>.mp4`, `3_Shorts/<name> - Short N.mp4`,
   over-picked, any profile changes and why.
 - `git add -A && git commit`, then push (see CLAUDE.md → GitHub).
 - Tell the owner: files ready, where, upload notes location, any copyright-music warning.
+
+
+## v4 procedure (current, Dec 2026)
+1. `python3 -m hl new` + `run` until features exist (audio, video, music "m", UI "u").
+2. Build storyboard pages (`hl/dossier.py`), look at them, write `4_Review/<name>/v4/concept.json`:
+   hook (≤8 s, no violence), sequences (one story, title promise), ending freeze on a strong frame.
+   Pull real numbers (cash, laps, kills) from the HUD for tally captions.
+3. `python3 examples/make_edl.py` → read the log (missing captions/titles, UI cuts, music beds).
+4. `python3 examples/render.py edl_long "<out>" 130`, repeat until FINISHED (≤180 s per call).
+5. `hl.qc.run_qc` + `contact_sheets(every=3)` + frame grabs at every caption time.
+6. Independent reviewer subagent (rubric /100). Fix and repeat until ≥85. Don't deliver below 85.
+7. Shorts: `shorts.json` → `examples/make_shorts.py` → render each → QC (vertical=True).
+8. Thumbnails with `hl/thumbs.make` (no violence, ≤4 words), upload notes next to the video.

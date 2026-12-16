@@ -106,13 +106,16 @@ def write_ass(path, title, W, H):
     ev = []
     s0, s1 = _ass_time(a), _ass_time(a + d)
     if k == "mission":
-        x, y = int(W * 0.065), int(H * 0.64)
+        x, y = int(W * 0.065), int(H * 0.56)
+        bw, bh = int(W * 0.42), int(H * 0.17)
+        ev.append(f"Dialogue: 0,{s0},{s1},T,,0,0,0,,{{\\an7\\pos({x-int(W*0.03)},{y-int(H*0.10)})\\p1\\c&H000000&\\1a&H70&\\blur18\\fad(150,350)}}m 0 0 l {bw} 0 {bw} {bh} 0 {bh}{{\\p0}}")
         ev.append(f"Dialogue: 2,{s0},{s1},T,,0,0,0,,{{\\an1\\move({x-80},{y},{x},{y},0,320)\\fad(120,350)\\blur10\\t(0,260,\\blur0)}}{txt}")
         ev.append(f"Dialogue: 1,{_ass_time(a+0.12)},{s1},T,,0,0,0,,{{\\an7\\pos({x},{y+int(H*0.012)})\\p1\\c{ACCENT}\\fscx0\\t(0,380,\\fscx100)\\fad(0,350)}}m 0 0 l {int(W*0.30)} 0 {int(W*0.30)} {int(H*0.010)} 0 {int(H*0.010)}{{\\p0}}")
         if sub:
             ev.append(f"Dialogue: 2,{_ass_time(a+0.28)},{s1},S,,0,0,0,,{{\\an7\\move({x+60},{y+int(H*0.035)},{x},{y+int(H*0.035)},0,300)\\fad(150,350)}}{sub}")
     elif k == "complete":
         cx, cy = W // 2, int(H * 0.46)
+        ev.append(f"Dialogue: 0,{s0},{s1},T,,0,0,0,,{{\\an7\\pos(0,{cy-int(H*0.13)})\\p1\\c&H000000&\\1a&H60&\\blur25\\fad(200,300)}}m 0 0 l {W} 0 {W} {int(H*0.32)} 0 {int(H*0.32)}{{\\p0}}")
         ev.append(f"Dialogue: 2,{s0},{s1},C,,0,0,0,,{{\\an5\\pos({cx},{cy})\\fsp40\\t(0,700,0.5,\\fsp6)\\fscx115\\fscy115\\t(0,250,\\fscx100\\fscy100)\\fad(90,400)}}{txt}")
         ev.append(f"Dialogue: 1,{_ass_time(a+0.15)},{s1},C,,0,0,0,,{{\\an5\\pos({cx},{cy+int(H*0.085)})\\p1\\c{ACCENT}\\fscx0\\t(0,420,\\fscx100)\\fad(0,400)}}m 0 0 l {int(W*0.24)} 0 {int(W*0.24)} {int(H*0.008)} 0 {int(H*0.008)}{{\\p0}}")
         if sub:
@@ -126,7 +129,13 @@ def write_ass(path, title, W, H):
                 if len(lines) <= 2:
                     break
             txt = "\\N".join(lines)
-        ev.append(f"Dialogue: 2,{s0},{s1},P,,0,0,0,,{{\\an5\\pos({cx},{cy})\\fscx35\\fscy35\\t(0,110,\\fscx116\\fscy116)\\t(110,210,\\fscx100\\fscy100)\\fad(40,220)}}{txt}")
+        sc = 100 * float(title.get("scale", 1.0))
+        fs = H * (0.055 if W > H else 0.042) * sc / 100
+        nl = txt.count("\\N") + 1
+        longest = max(len(x) for x in txt.split("\\N"))
+        bw, bh = int(min(W * 0.96, longest * fs * 0.68 + fs * 1.6)), int(nl * fs * 1.25 + fs * 0.7)
+        ev.append(f"Dialogue: 0,{s0},{s1},P,,0,0,0,,{{\\an7\\pos({cx - bw // 2},{cy - bh // 2})\\p1\\bord0\\shad0\\c&H000000&\\1a&H78&\\blur16\\fad(60,220)}}m 0 0 l {bw} 0 {bw} {bh} 0 {bh}{{\\p0}}")
+        ev.append(f"Dialogue: 2,{s0},{s1},P,,0,0,0,,{{\\an5\\pos({cx},{cy})\\fscx{sc*0.35:.0f}\\fscy{sc*0.35:.0f}\\t(0,110,\\fscx{sc*1.16:.0f}\\fscy{sc*1.16:.0f})\\t(110,210,\\fscx{sc:.0f}\\fscy{sc:.0f})\\fad(40,220)}}{txt}")
     Path(path).write_text(head + "\n".join(ev) + "\n")
 
 
@@ -219,7 +228,7 @@ def _piece_filters(q, info, W, H, vertical, is_last, ass_path):
     if tout == "black":
         f.append(f"fade=t=out:st={od-0.35:.3f}:d=0.35")
     if is_last:
-        f.append(f"fade=t=out:st={max(0, od-1.1):.3f}:d=1.1")
+        f.append(f"fade=t=out:st={max(0, od-0.6):.3f}:d=0.6")
     if ass_path:
         f.append(f"subtitles=filename='{ass_path}':fontsdir='{FONT_DIR}'")
     f.append("format=yuv420p")
@@ -261,7 +270,7 @@ def _fit(x, n):
     return np.vstack([x, np.zeros((n - len(x), 2), np.float32)])
 
 
-def build_audio(src, pieces, total, out_wav, seed=7):
+def build_audio(src, pieces, total, out_wav, seed=7, music=None, silences=None, duck=None):
     N = int(round(total * SR)) + SR
     buf = np.zeros((N, 2), np.float32)
     events = []
@@ -308,7 +317,9 @@ def build_audio(src, pieces, total, out_wav, seed=7):
         if tin == "glitch":
             events.append((T - 0.05, "glitch", 0.55, {}))
         if q["speed"] < 0.8 and "freeze" not in q:
-            events.append((T - 0.08, "slowdown", 0.7, {}))
+            events.append((T - 0.08, "slowdown", 0.6, {}))
+            rd = min(max(q["od"] - 0.2, 0.8), 3.0)   # riser builds through the slow-mo into the payoff
+            events.append((T + q["od"] - rd, "riser", 0.55, {"dur": rd}))
         if "freeze" in q:
             events.append((T, "shutter", 0.8, {}))
             events.append((T, "impact", 1.0, {"weight": 1.2}))
@@ -332,6 +343,8 @@ def build_audio(src, pieces, total, out_wav, seed=7):
     # SFX level follows the programme level so effects sit in the mix, not on top of it
     active = buf[: int(total * SR)]
     rms = float(np.sqrt(np.mean(active ** 2))) if len(active) else 0.05
+    if music:
+        mix_music(buf, total, music, rms, silences or [], duck or {})
     base = float(np.clip(rms * 3.2, 0.04, 0.45))
     for k, (t, name, g, kw) in enumerate(events):
         snd = sfx.BANK[name](seed=seed + k, **kw)
@@ -350,6 +363,82 @@ def build_audio(src, pieces, total, out_wav, seed=7):
         w.writeframes((np.clip(buf, -1, 1) * 32767).astype("<i2").tobytes())
 
 
+# ---------------------------------------------------------------- music bed
+
+def _load_wav(path, offset, n):
+    with wave.open(str(path), "rb") as w:
+        sr, ch = w.getframerate(), w.getnchannels()
+        total = w.getnframes()
+        start = int(offset * sr) % max(1, total)
+        w.setpos(start)
+        raw = w.readframes(min(n, total - start))
+        x = np.frombuffer(raw, "<i2").astype(np.float32).reshape(-1, ch) / 32768
+        while len(x) < n:  # loop the track if the section is longer than the file
+            w.setpos(0)
+            more = np.frombuffer(w.readframes(n - len(x)), "<i2").astype(np.float32).reshape(-1, ch) / 32768
+            fade = min(len(x), len(more), int(0.05 * sr))
+            if fade:
+                more[:fade] *= np.linspace(0, 1, fade)[:, None]
+            x = np.vstack([x, more])
+    if ch == 1:
+        x = np.repeat(x, 2, 1)
+    return x[:n]
+
+
+def _env_db(buf, hop=2400):
+    n = len(buf) // hop
+    fr = buf[: n * hop].reshape(n, hop, 2)
+    return 20 * np.log10(np.sqrt((fr ** 2).mean((1, 2))) + 1e-6), hop
+
+
+def mix_music(buf, total, music, game_rms, silences, duck):
+    """Music bed under the game audio.
+    - level: rel_db below the programme's average game level (default -9 dB)
+    - ducking: when the game gets loud (gunshots, crashes, dialogue) the bed drops (ratio dB per dB)
+    - strategic silence: bed fades out before a payoff and returns after it
+    """
+    N = int(round(total * SR))
+    game_db, hop = _env_db(buf[:N])
+    thr = duck.get("thr_db", 20 * np.log10(game_rms + 1e-6) + 3)
+    ratio, max_red = duck.get("ratio", 0.8), duck.get("max_db", 14)
+    red = np.clip((game_db - thr) * ratio, 0, max_red)
+    # attack fast, release slow (per hop = 50 ms)
+    sm = np.zeros_like(red)
+    for i in range(len(red)):
+        prev = sm[i - 1] if i else 0
+        sm[i] = red[i] if red[i] > prev else prev - (prev - red[i]) * 0.12
+    duck_gain = np.repeat(10 ** (-sm / 20), hop)
+    duck_gain = np.pad(duck_gain, (0, max(0, N - len(duck_gain))), constant_values=1.0)[:N]
+    sil = np.ones(N, np.float32)
+    for s in silences:
+        a, b = int((s["at"] - s.get("pre", 0.45)) * SR), int((s["at"] + s.get("post", 1.2)) * SR)
+        r = int(0.15 * SR)
+        for i0, i1, val in ((a - r, a, None), (a, b, 0.0), (b, b + r, None)):
+            i0c, i1c = max(0, i0), min(N, i1)
+            if i1c <= i0c:
+                continue
+            if val is None:
+                ramp = np.linspace(1, 0, i1 - i0) if i1 == a else np.linspace(0, 1, i1 - i0)
+                sil[i0c:i1c] = np.minimum(sil[i0c:i1c], ramp[i0c - i0:i1c - i0])
+            else:
+                sil[i0c:i1c] = 0
+    base = 10 ** ((20 * np.log10(game_rms + 1e-6) + 0) / 20)
+    for m in music:
+        a, b = int(m["start"] * SR), min(N, int(m["end"] * SR))
+        if b <= a:
+            continue
+        x = _load_wav(m["file"], m.get("offset", 0.0), b - a)
+        mr = float(np.sqrt((x ** 2).mean()) + 1e-6)
+        g = base / mr * 10 ** (m.get("rel_db", -9) / 20)
+        fi, fo = int(m.get("fade_in", 1.0) * SR), int(m.get("fade_out", 1.5) * SR)
+        env = np.ones(b - a, np.float32)
+        if fi:
+            env[:fi] = np.linspace(0, 1, min(fi, b - a))[: len(env[:fi])]
+        if fo:
+            env[-fo:] = np.minimum(env[-fo:], np.linspace(1, 0, min(fo, b - a)))
+        buf[a:b] += x * (g * env * duck_gain[a:b] * sil[a:b])[:, None]
+
+
 # ---------------------------------------------------------------- driver
 
 def render_edl(src, info, edl, out_mp4, workdir, budget=None, est_fps=25):
@@ -362,8 +451,11 @@ def render_edl(src, info, edl, out_mp4, workdir, budget=None, est_fps=25):
     W, H = (1080, 1920) if vertical else (1920, 1080)
     pieces, total = plan_timeline(edl, info)
     files = []
+    import hashlib
     for i, q in enumerate(pieces):
-        p = workdir / f"p_{i:03d}.mp4"
+        key = json.dumps({k: v for k, v in q.items() if k not in ("T", "_T")}, sort_keys=True, default=str)
+        key += f"|last={i == len(pieces) - 1 and edl.get('end_fade', True)}|{W}x{H}"
+        p = workdir / f"p_{hashlib.sha1(key.encode()).hexdigest()[:12]}.mp4"
         files.append(p)
         if p.exists():
             continue
@@ -371,20 +463,49 @@ def render_edl(src, info, edl, out_mp4, workdir, budget=None, est_fps=25):
         if budget and time.time() - t_start + est > budget:
             print(f"PAUSED at piece {i+1}/{len(pieces)}")
             return False
-        tmp = workdir / f"p_{i:03d}.part.mp4"
+        tmp = workdir / (p.stem + ".part.mp4")
         render_piece(src, info, q, tmp, W, H, vertical, i == len(pieces) - 1 and edl.get("end_fade", True), workdir, i)
         tmp.rename(p)
         print(f"  piece {i+1}/{len(pieces)} ({q['od']:.1f}s, {q['tin']}) done")
     lst = workdir / "list.txt"
-    lst.write_text("".join(f"file '{p}'\n" for p in files))
+    new_list = "".join(f"file '{p}'\n" for p in files)
+    if not lst.exists() or lst.read_text() != new_list:
+        for stale in ("video.mp4", "audio_raw.wav", "audio.wav"):
+            (workdir / stale).unlink(missing_ok=True)
+    lst.write_text(new_list)
+    sig = json.dumps([edl.get("music"), edl.get("silences"), edl.get("duck")], sort_keys=True, default=str)
+    sigf = workdir / "audio_sig.txt"
+    if not sigf.exists() or sigf.read_text() != sig:
+        for stale in ("audio_raw.wav", "audio.wav"):
+            (workdir / stale).unlink(missing_ok=True)
+    sigf.write_text(sig)
+    # each assembly step is resumable (a step's output is written to .part then renamed)
     vid = workdir / "video.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid])
+    if not vid.exists():
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", workdir / "video.part.mp4"])
+        (workdir / "video.part.mp4").rename(vid)
+        print("  video joined")
+        if budget and time.time() - t_start > budget * 0.6:
+            print("PAUSED after join"); return False
     raw = workdir / "audio_raw.wav"
-    build_audio(src, pieces, total, raw)
+    if not raw.exists():
+        build_audio(src, pieces, total, workdir / "audio_raw.part.wav", music=edl.get("music"),
+                    silences=edl.get("silences"), duck=edl.get("duck"))
+        (workdir / "audio_raw.part.wav").rename(raw)
+        print("  audio mixed")
+        if budget and time.time() - t_start > budget * 0.5:
+            print("PAUSED after mix"); return False
     from .story import loudnorm_wav
     norm = workdir / "audio.wav"
-    loudnorm_wav(raw, norm)
+    if not norm.exists():
+        loudnorm_wav(raw, workdir / "audio.part.wav")
+        (workdir / "audio.part.wav").rename(norm)
+        print("  loudness normalised")
+        if budget and time.time() - t_start > budget * 0.5:
+            print("PAUSED after loudnorm"); return False
+    tmp = Path(str(out_mp4) + ".part.mp4")
     run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", norm, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-         "-c:a", "aac", "-b:a", "320k", "-ar", str(SR), "-shortest", "-movflags", "+faststart", out_mp4])
+         "-c:a", "aac", "-b:a", "320k", "-ar", str(SR), "-shortest", "-movflags", "+faststart", tmp])
+    tmp.rename(out_mp4)
     print(f"DONE {out_mp4} ({total:.1f}s)")
     return True
