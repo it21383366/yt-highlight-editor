@@ -1,0 +1,9 @@
+{
+  "_doc": "Channel-wide output settings. Changing these changes every future video; log why in docs/LEARNINGS.md.",
+  "long_min_s": 900,
+  "long_max_s": 1200,
+  "shorts_per_stream": 5,
+  "lower_thirds": true,
+  "dip_to_black_gap_s": 300,
+  "target_height": 1080
+}

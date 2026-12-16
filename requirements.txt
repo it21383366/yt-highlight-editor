@@ -1,0 +1,2 @@
+numpy>=1.22
+# plus ffmpeg/ffprobe on PATH (with libx264, libfreetype/drawtext, loudnorm; zscale only needed for HDR sources)
