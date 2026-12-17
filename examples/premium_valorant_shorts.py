@@ -15,7 +15,7 @@ C = lambda a, b, **kw: dict(src=SRC, seg0=0.0, **{"in": a, "out": b}, **kw)
 CAP = lambda t, text, per=0.22, dur=2.2: {"t": t, "gfx": "caption", "params": {"text": text, "y": 0.10, "size": 1920 * 0.048, "per": per, "dur": dur}}
 SB = lambda t, us, them, rnd, mode="ASCENT", dur=3.6: {"t": t, "gfx": "scoreboard", "params": {"side": "center", "y": 0.205, "mode": mode,
         "events": [{"t": 0, "us": us[0], "them": them[0], "round": rnd}, {"t": 0.9, "us": us[1], "them": them[1], "round": rnd + 1}], "dur": dur}}
-BADGE = lambda t, text, sub, dur=2.2: {"t": t, "gfx": "badge", "params": {"text": text, "sub": sub, "keepcase": True, "y": 0.745, "size": 0.06, "dur": dur}}
+BADGE = lambda t, text, sub, dur=2.2: {"t": t, "gfx": "badge", "params": {"text": text, "sub": sub, "keepcase": True, "y": 0.655, "size": 0.06, "dur": dur}}
 
 
 def SLOW(t0, hit, a, b, s=0.28):
@@ -49,7 +49,7 @@ SHORTS = {
     ]),
     # 3. teammate spotlight — same teammate clutches twice
     "s3_two_clutches": dict(tag="VALORANT  ·  ASCENT  ·  9–9", music=(m("tricksntraps - Tribal Chaos.ogg"), 23.4, "c1"), clips=[
-        C(4486.0, 4489.5, events=[CAP(4486.0, "Same teammate. Two clutches.", 0.18, 3.0)]),
+        C(4488.0, 4491.5, events=[CAP(4488.0, "Same teammate. Two clutches.", 0.18, 3.0)]),
         C(4333.0, 4348.0, tin="whip", events=[SB(4333.2, (8, 8), (9, 9), 18, dur=3.0), {"t": 4342.0, "push": 1.06},
                                              {"t": 4344.6, "mark": "c1"}, BADGE(4344.8, "CLUTCH", "9–9")]),
         C(4476.0, 4492.0, tin="whip", events=[{"t": 4484.0, "push": 1.06}, BADGE(4488.0, "CLUTCH ×2", "Next round  ·  10–9", 2.6),
