@@ -53,6 +53,17 @@ so you can see what was picked and tune from it.
 - GitHub: push from the cloud container after attaching the repo (`add_repo` with push access),
   copying files over with `device_stage_files`. The VM cannot reach GitHub.
 
+## Native Mac rendering (owner-approved 2026-12-17) — use this for all heavy work
+- `~/YT/Stream Highlights/tools/` = portable ffmpeg 9.1 + Python venv (numpy, opencv, onnxruntime, playwright
+  + headless Chromium). No admin rights, nothing outside that folder. Apple M5, 10 cores, 16 GB.
+- The owner double-clicks `tools/Start Claude Runner.command` (a Terminal window stays open). It runs any
+  `tools/queue/<job>.sh` you write (via device_bash) natively, logs to `tools/logs/<job>.log`, and writes
+  `<job>.exit` when done. Start every job with `source "$TOOLS/env.sh"` (PATH, $PY, $REPO, $VOD, $MUSDIR).
+  Check `tools/logs/runner.alive` (updated every 2 s) to see if the runner is open; if not, ask the owner
+  to double-click it. Only put the owner's editing work in the queue.
+- Sync code to the Mac: commit in the cloud repo, `git bundle create … <last_mac_commit>..main`, copy with
+  device_commit_files into `4_Review/_sync/`, then `git fetch` + `merge --ff-only` in the VM.
+
 ## Command cheat-sheet (run inside `highlight-editor/`)
 ```
 python3 -m hl list                                   # raw streams + jobs
