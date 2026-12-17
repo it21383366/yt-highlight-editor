@@ -141,3 +141,15 @@ Format: date · stream/game · length · what worked · what was wrong · change
   stronger episode than any single clip. Long video ~9.7 min: the footage decided the length (owner's rule).
 - Draft mode (`examples/premium_valorant_long.py ... draft`) makes a 3-frame contact sheet per clip in ~10 s;
   always run it before the real render — it caught 6 mistimed round ends.
+- **Measured native timings, Valorant long (9:43, 47 clips, 5 RIFE ramps, 53 graphics) + 5 Shorts in parallel:**
+  clips 17.6 min (RIFE ~3 min per ramp, slower while Shorts ran), graphics 34.5 min (endcard alone 10.6 min:
+  full-frame background → no bbox saving), fx+audio ~2 min, master 15.4 min (53 ProRes 4444 overlay inputs
+  dominate; plain encode would be ~4 min). Total ~69 min first pass; a title fix re-render ~20 min.
+  Next speed-ups, in order: (1) start graphics in parallel with clip cutting; (2) endcard background as an
+  ffmpeg layer, only text in Chrome; (3) pre-composite graphics per chapter or overlay only within each
+  graphic's window (`enable=between(t,a,b)` + trimmed inputs); (4) render graphics with 2 motion-blur samples
+  for static-ish templates (scoreboard), 4 for fast ones; (5) don't run Shorts during long-video graphics.
+- The owner holds TAB (scoreboard overlay) a lot in Valorant: check title/cold-open backgrounds for the TAB
+  table before using them (it ruined two title picks). A TAB-overlay detector is a cheap win for the scanner.
+- AAC overshoot: master targets TP -1.5 with a -2.0 limiter now; Shorts land -1.4…-1.6 dBTP, the long one
+  still -0.5 (dense mix) — acceptable for YouTube, but consider -2.5 limiter for long masters.
