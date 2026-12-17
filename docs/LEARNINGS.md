@@ -116,3 +116,28 @@ Format: date · stream/game · length · what worked · what was wrong · change
   - Model licences: Depth Anything V2 *Small* only (others NC); SAM 2 Apache; avoid Ultralytics YOLO
     (AGPL); HTDemucs weight licence is reported inconsistently → verify before using for radio removal.
 - Owner still away from the Mac; next builds (Phase 1 in draft/14) can run in the cloud on the GTA segments.
+
+## 2026-12-17 (evening): Native Mac rendering + first Valorant episode
+- **Native Mac pipeline (owner-approved).** `~/YT/Stream Highlights/tools/` holds portable tools: static ffmpeg 9.1
+  (martin-riedl.de, has libx264, h264/hevc_videotoolbox, cas, zscale), uv + venv (numpy, opencv, onnxruntime,
+  playwright + chromium-headless-shell). No admin, no system changes; delete the folder to undo.
+  The owner double-clicks `Start Claude Runner.command`; it runs job scripts that Claude drops into
+  `tools/queue/*.sh` (logs in `tools/logs/`, `<job>.exit` when done). `tools/env.sh` sets PATH/PY/VOD/MUSDIR.
+  The owner explicitly approved this runner after auto-mode blocked it once — ask again if a future session
+  needs a different mechanism. Mac: Apple M5, 10 cores, 16 GB.
+- **Speeds (M5 native vs cloud 2-core):** x264 medium 1440p encode 30 s of video in 12 s (cloud ~3 min);
+  RIFE 0.32 s/frame at 720p on CPU (CoreML is slower: 0.87 — only 323/515 nodes supported) → rife.py now
+  defaults to CPU; 45 plain clips cut in ~2.5 min with 5 parallel ffmpeg.
+- **Graphics were the new bottleneck** (1.2 s/frame full-frame screenshots). Fix: kit.html `bbox()` +
+  screenshot only the graphic's bounding box (5-30x fewer pixels). Still ~0.3-0.5 s/frame at 1440p with
+  4 motion-blur samples; next: render graphics in parallel *with* clip cutting (they don't depend on each other),
+  and avoid running Shorts + long graphics at the same time (Chrome contention).
+- **Valorant event scan that works (no OCR model needed):** 2 fps HUD crops → "BUY PHASE" template match =
+  round starts (49 found); banner box colour (teal=WON, red=LOST) = round ends; the owner's own kill banner
+  (masked-skull emblem below the crosshair) template-matched on Canny edges = own kills, and the
+  bottom-left "SWITCH PLAYER" card = spectating a teammate. Label teammate plays honestly ("Teammate").
+  Banners FLAWLESS/TEAM ACE also appear for the *enemy* team — check the score before claiming them.
+- **Story first:** Bind 13-1 W then Ascent 11-13 L (5-0 → seven straight losses → 11-10 → lost) made a
+  stronger episode than any single clip. Long video ~9.7 min: the footage decided the length (owner's rule).
+- Draft mode (`examples/premium_valorant_long.py ... draft`) makes a 3-frame contact sheet per clip in ~10 s;
+  always run it before the real render — it caught 6 mistimed round ends.
