@@ -72,7 +72,6 @@ or anything else (falls back to `default`). Aliases are in `config/profiles.json
   and titles. Auto-picks alone are not good enough and risk "repetitive/templated" monetization flags.
 - Every Short < 60 s (code hard-caps 58 s). Hook text unique per Short, ≤ 6 words.
 - Every long video gets unique, specific chapter names and titles. No copy-paste between streams.
-- Do not add background music unless the owner approves it; if approved, only YouTube Audio Library tracks with licence noted.
 - No graphic violence (shootings, blood) in the first 8 s of a video or in thumbnails (YouTube Sept-2026 ad rules).
 - Rockstar policy: no cutscene-only or plot-spoiler compilations; keep story cuts gameplay-led.
 - Effects must have a purpose (premium style bible: every shot, sound and graphic has a job).

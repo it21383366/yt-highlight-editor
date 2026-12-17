@@ -104,3 +104,15 @@ Format: date · stream/game · length · what worked · what was wrong · change
   series tag under the 4:3 band so the lower third isn't empty.
 - QC results: long -14.1 LUFS / -0.8 dBTP (AAC overshoot; acceptable, aim -1.5 limiter next time),
   Short -14.0 LUFS.
+
+## 2026-12-17 (later): Premium adopted as the standard; cross-genre research
+- Owner on premium test 2: "Those edits are perfect … This should be our current standards."
+  → old `draft/` moved to `docs/premium/` (CLAUDE.md, WORKFLOW v5 updated; demo scripts → `examples/demo/`).
+- New `draft/10-14`: technique encyclopedia, 20 genre playbooks, 2026 policy facts, improvement plan, roadmap.
+- Key research findings to remember:
+  - YouTube Sept 2026: graphic gaming violence in 0-7 s = no ads, 8-15 s = limited, >15 s = broader;
+    thumbnails judged separately; NPC mass-kill compilations = no ads. Proposed rule: none in first 15 s.
+  - Auto-dubbing would synthesize game-character voices on a no-commentary channel → propose opting out.
+  - Model licences: Depth Anything V2 *Small* only (others NC); SAM 2 Apache; avoid Ultralytics YOLO
+    (AGPL); HTDemucs weight licence is reported inconsistently → verify before using for radio removal.
+- Owner still away from the Mac; next builds (Phase 1 in draft/14) can run in the cloud on the GTA segments.
