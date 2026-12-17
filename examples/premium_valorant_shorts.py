@@ -59,15 +59,14 @@ SHORTS = {
     "s4_thirteen_one": dict(tag="VALORANT  ·  BIND  ·  RANKED", music=(m("Holizna - Legends.mp3"), 110.5, "vic"), clips=[
         C(2219.0, 2222.6, events=[CAP(2219.0, "Iron 3 lobby: 13–1.", 0.2, 2.6)]),
         C(1018.0, 1026.0, tin="whip", events=[SB(1022.6, (0, 1), (0, 0), 1, mode="BIND", dur=2.6)]),
-        C(1106.0, 1112.5, tin="whip", events=[SB(1110.2, (1, 2), (0, 0), 2, mode="BIND", dur=2.4)]),
-        C(1347.0, 1356.0, tin="whip", events=[BADGE(1352.2, "CLUTCH", "Teammate"), SB(1353.6, (3, 4), (1, 1), 5, mode="BIND", dur=2.2)]),
+        C(1349.5, 1356.0, tin="whip", events=[BADGE(1352.2, "CLUTCH", "Teammate"), SB(1353.6, (3, 4), (1, 1), 5, mode="BIND", dur=2.2)]),
         C(1418.0, 1427.0, ramp=SLOW(1418.0, 1424.0, 0.9, 1.2), tin="whip", events=[{"t": 1424.0, "punch": 1.1},
             {"t": 1423.7, "dip": 0.0}, {"t": 1424.0, "sfx": "deep-bass-thump", "gain": -8}, BADGE(1425.0, "FLAWLESS", "5–1")]),
         C(1626.5, 1631.5, tin="zoom", events=[SB(1629.0, (6, 7), (1, 1), 8, mode="BIND", dur=2.4)]),
         C(1722.0, 1727.0, tin="whip", events=[SB(1724.0, (7, 8), (1, 1), 9, mode="BIND", dur=2.4)]),
         C(1985.5, 1991.0, tin="whip", events=[SB(1987.8, (10, 11), (1, 1), 12, mode="BIND", dur=2.4)]),
-        C(2213.0, 2224.0, tin="flash", events=[{"t": 2216.0, "push": 1.06}, {"t": 2222.0, "mark": "vic"},
-                                              {"t": 2222.0, "sfx": "cinematic-braam", "gain": -6}, SB(2220.8, (12, 13), (1, 1), 14, mode="BIND", dur=3.0)]),
+        C(2216.5, 2224.0, tin="flash", events=[{"t": 2218.0, "push": 1.06}, {"t": 2222.0, "mark": "vic"},
+                                              {"t": 2222.0, "sfx": "cinematic-braam", "gain": -6}, SB(2220.8, (12, 13), (1, 1), 14, mode="BIND", dur=3.0), BADGE(2222.6, "13–1", "Victory")]),
     ]),
     # 5. heartbreak — up 11-10, lose three straight
     "s5_up_eleven_ten": dict(tag="VALORANT  ·  ASCENT  ·  MATCH POINT", music=(m("tricksntraps - Space Collisions.ogg"), 28.9, "mp"), clips=[
