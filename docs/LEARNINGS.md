@@ -72,3 +72,9 @@ Format: date · stream/game · length · what worked · what was wrong · change
   caption's exact time (see caps_v9.jpg approach) and hand that to the reviewer.
 - Shorts: never open on violence (fight Short replaced by "Two bags. No car." escape). Trim parked/idle
   seconds hard; an 11.5 s Short is fine.
+
+### 2026-12-17 · owner rejected v9 (85/100 internally) as "not premium"
+- Our reviewer (3 s stills, no audio, own rubric) cannot judge craft. An internal 85 ≠ owner-quality.
+- Likely causes: synthesized music/SFX, 720p30 source, subtitle-engine graphics, minterpolate slow-mo,
+  thin episode story. Full research + plan in `draft/` (not adopted yet; owner to review).
+- Next session: get owner's reference videos + v9 feedback (draft/06_OWNER_CHECKLIST.md) before building.
