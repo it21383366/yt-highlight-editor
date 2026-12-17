@@ -14,7 +14,7 @@ No phase is "done" on our rubric alone.
   - colour look;
   - hook structure.
   
-  Stored in `draft/references/` (links and notes only, never their footage).
+  Stored in `docs/premium/references/` (links and notes only, never their footage).
 - Owner answers the v9 feedback questions (`06_OWNER_CHECKLIST.md` §2).
 - **Exit test:** owner agrees that the reference cards describe what they want.
 

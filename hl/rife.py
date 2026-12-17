@@ -2,7 +2,7 @@
 
 Why: minterpolate (block motion compensation) warps and smears game footage. RIFE is a neural frame
 interpolator; on GTA VI test frames it reconstructed the real in-between frame at 33-36 dB PSNR
-vs 30 dB for frame blending (see draft/07_PREMIUM_TITLES_AND_SLOWMO.md).
+vs 30 dB for frame blending (see docs/premium/07_PREMIUM_TITLES_AND_SLOWMO.md).
 
 Model: models/rife/rife_v4.26.onnx (MIT, hzwer/Practical-RIFE; ONNX export from
 github.com/Austat/ComfyUI-RIFE-ONNX). Inputs img0/img1 float32 RGB 0..1 NCHW, timestep [N].

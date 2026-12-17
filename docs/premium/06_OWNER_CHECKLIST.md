@@ -49,4 +49,4 @@ Plain-language list. Nothing here needs coding knowledge.
 ## 6. What happens next (no action needed)
 - I'll follow `05_ROADMAP.md`. First a 60-second tech demo, then sound, graphics and picture upgrades.
   Then the first full premium episode, which you approve before anything goes public.
-- Everything stays in this GitHub repo. `draft/` becomes official `docs/` once you approve it.
+- Everything stays in this GitHub repo. Approved 2026-12-17: now `docs/premium/`.

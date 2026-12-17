@@ -72,3 +72,28 @@ Outputs: `2_Long Videos/<name>.mp4`, `3_Shorts/<name> - Short N.mp4`,
 6. Independent reviewer subagent (rubric /100). Fix and repeat until ≥85. Don't deliver below 85.
 7. Shorts: `shorts.json` → `examples/make_shorts.py` → render each → QC (vertical=True).
 8. Thumbnails with `hl/thumbs.make` (no violence, ≤4 words), upload notes next to the video.
+
+
+## v5 premium procedure (CURRENT STANDARD, adopted 2026-12-17)
+Supersedes the v4 procedure above wherever they differ. Rules: `docs/premium/`.
+1. **Analyse** as before (`hl new` + `hl run` until features exist), then watch storyboard pages and
+   pick the *episode*: premise, goal/stakes, progress number read from the HUD, 2-4 turns, climax,
+   payoff (`docs/premium/03_PREMIUM_STYLE_BIBLE.md` §A).
+2. **Cut source segments** (copies, crf ≤ 15) of every stream range you will use into
+   `4_Review/<name>/premium/src/seg_<start>.mp4`. Never touch `1_Raw Streams/`.
+3. **Write the episode script** by copying `examples/premium_gta_long.py` (and `_short.py`):
+   - `clips`: `C(seg, in, out, speed=, ramp=SLOW(...), reverse=, tin="whip|zoom|flash", jcut=, events=[...])`
+   - events: `mark` (story beat for music anchors), `punch`/`push` (camera), `sfx` (catalog name + gain),
+     `dip` (pull music before a hit), `gfx` (kit template + params: episode_title, chapter, counter,
+     label, caption, endcard), `freeze` (payoff hold with Ken Burns).
+   - `music`: cues from `5_Music Library/CC0/` with `anchor` (drop → mark) and a licence row in
+     `licences.csv`. Run `hl.audio2.music_map` once per track to see drops/bars.
+   - Grade preset per game (`GRADES` in `hl/premium.py`), brand per game in `kit.html`.
+4. **Render** in steps (`gfx` → `clips` → `all`); everything is resumable. RIFE ramps are the slow
+   part (~1-1.5 s/frame at 720p on 2 cores); never run two RIFE jobs at once (OOM).
+5. **QC (quality bar v3)**: ffprobe (2560×1440 long / 1080×1920 Short < 58 s), `ebur128` -14 LUFS
+   and ≤ -1 dBTP, frame sheet at every graphic + payoff, listen to the music stem around each anchor
+   (no silent gaps), check no violence in first 8 s.
+6. **Deliver**: long master to `2_Long Videos/`, Shorts to `3_Shorts/`, upload notes with music
+   credits/licences and the licensed-game-music warning. Files > 400 MB: split for transfer.
+7. **Learn**: append to `docs/LEARNINGS.md`, keep the episode script in `history/`, commit, push.

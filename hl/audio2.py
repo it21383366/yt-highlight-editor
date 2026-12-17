@@ -1,7 +1,7 @@
 """Premium audio engine (v5): licensed/CC0 music edited to picture, real SFX, dialogue-aware ducking.
 
 Replaces the procedural music (hl/music.py) and synthesized SFX (hl/sfx.py).
-Principles (draft/08_PREMIUM_AUDIO.md):
+Principles (docs/premium/08_PREMIUM_AUDIO.md):
   * music is a story layer: one track per story section, entering on downbeats, drops landing on payoffs
   * music ducks under game dialogue (Silero VAD) and dips to near-silence right before big payoffs
   * SFX are real recordings placed by their sync point (the moment the sound peaks), never randomly

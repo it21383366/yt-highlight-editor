@@ -11,8 +11,16 @@ my style; follow what the YouTube audience and algorithm need."* So you decide p
 titles. You still follow the rules in `docs/`. They exist so results stay consistent across sessions.
 
 ## Read these first (in order)
-**Pending upgrade:** `draft/` holds the premium-quality research and plan (2026-12-17). It has not been adopted yet; read `draft/README.md` and check with the owner before building from it.
-0. `docs/PRODUCTION_SYSTEM_PLAN.md`: current architecture, what is DONE/BUILT/PLANNED, roadmap.
+**CURRENT STANDARD = PREMIUM (adopted 2026-12-17).** The owner watched premium test 2 and said
+*"Those edits are perfect … This should be our current standards."* Read `docs/premium/README.md` first.
+Reference implementation: `examples/premium_gta_long.py` + `examples/premium_gta_short.py` on top of
+`hl/premium.py`, `hl/audio2.py`, `hl/rife.py`, `hl/mograph.py`, `assets/mograph/kit.html`.
+Where older docs (`EDITING_RESEARCH.md` v3, `WORKFLOW.md` v4, `EDITING_RULES.md`) disagree with
+`docs/premium/`, **`docs/premium/` wins.**
+`draft/` now holds only *new, not-yet-adopted* research (cross-genre editing, next upgrades).
+Read `draft/README.md` for what is proposed; adopt pieces only after the owner approves a test.
+0. `docs/premium/README.md` + `03_PREMIUM_STYLE_BIBLE.md`, `07`, `08`, `09`: the current premium standard.
+   `docs/PRODUCTION_SYSTEM_PLAN.md`: current architecture, what is DONE/BUILT/PLANNED, roadmap.
    `docs/EDITING_RESEARCH.md`: research + house editing style (v3 produced edits).
 1. `docs/WORKFLOW.md`: the exact per-stream procedure. Follow it step by step.
 2. `docs/YOUTUBE_STANDARDS.md`: what the algorithm and policies require (with sources).
@@ -67,7 +75,10 @@ or anything else (falls back to `default`). Aliases are in `config/profiles.json
 - Do not add background music unless the owner approves it; if approved, only YouTube Audio Library tracks with licence noted.
 - No graphic violence (shootings, blood) in the first 8 s of a video or in thumbnails (YouTube Sept-2026 ad rules).
 - Rockstar policy: no cutscene-only or plot-spoiler compilations; keep story cuts gameplay-led.
-- Effects must have a purpose: hard cuts by default, effect transitions sparingly (see EDITING_RESEARCH v3).
+- Effects must have a purpose (premium style bible: every shot, sound and graphic has a job).
+- Music: CC0 tracks from `5_Music Library/CC0/` with a row in `licences.csv` (owner approved, Dec 2026);
+  never synthesized placeholder music/SFX in a deliverable.
+- Quality bar v3 (`docs/premium/09_NEXT_LEVEL_PLAN.md`) must pass before delivery.
 - Warn the owner when a stream contains licensed in-game music (GTA radio, Forza/GT7 soundtrack).
 - Keep the owner informed in plain language; they are not a developer.
 - End of session: update `docs/LEARNINGS.md`, commit, push.

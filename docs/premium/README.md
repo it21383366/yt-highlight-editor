@@ -1,8 +1,13 @@
-# draft/: the "premium" upgrade plan (NOT yet adopted)
+# docs/premium/: the premium house standard (CURRENT)
 
-**Status:** research and planning only, written 2026-12-17 while the owner's Mac was off.
-Nothing in this folder changes the current pipeline. The rules in `CLAUDE.md` and `docs/` still apply
-until the owner reviews this folder and we promote parts of it into `docs/`.
+**Status: ADOPTED as the house standard on 2026-12-17.** Written as a draft while the owner's Mac was
+off; the owner then watched premium test 2 (5-min GTA VI episode + Short) and approved it:
+*"Those edits are perfect … This should be our current standards."* Where `docs/EDITING_RESEARCH.md`
+(v3), `docs/EDITING_RULES.md` or the v4 section of `docs/WORKFLOW.md` disagree, this folder wins.
+
+**How to make a video in this standard:** copy `examples/premium_gta_long.py` /
+`examples/premium_gta_short.py` (they declare clips, markers, music cues, SFX and graphics as data) and
+follow `docs/WORKFLOW.md` → "v5 premium procedure".
 
 ## Why this exists
 - The owner watched the GTA VI 2026-12-16 v9 long video and the five Shorts.
