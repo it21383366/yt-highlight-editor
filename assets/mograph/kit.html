@@ -256,5 +256,9 @@ T.badge={dur:2.4,init(p){
 window.setup=(name,params,w,h)=>{W=w;H=h;stage.style.width=W+'px';stage.style.height=H+'px';stage.innerHTML='';
   BR=BRANDS[params.brand||'vice'];PR=params;TPL=Object.create(T[name]);if(params.dur)TPL.dur=params.dur;TPL.init(params);return TPL.dur;};
 window.seek=t=>{TPL.seek(t);return true;};
+window.bbox=()=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const e of stage.querySelectorAll('*')){if(e.tagName==='svg')continue;const r=e.getBoundingClientRect();
+    if(r.width<1||r.height<1)continue;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom);}
+  return x1<x0?null:[x0,y0,x1,y1];};
 window.fontsReady=()=>document.fonts.ready.then(()=>true);
 </script></body></html>

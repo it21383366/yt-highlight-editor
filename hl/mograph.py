@@ -49,12 +49,23 @@ class Renderer:
             for s in range(ss):
                 off = ((s + 0.5) / ss - 0.5) * shutter if ss > 1 else 0.0
                 t = max(0.0, (k + off) / fps)
-                self.page.evaluate(f"seek({t:.5f})")
-                png = self.page.screenshot(omit_background=True, type="png")
+                # screenshot only the area the graphic covers (+ margin for shadows/glow): 5-30x faster
+                bb = self.page.evaluate(f"(seek({t:.5f}), bbox())")
+                if not bb:
+                    continue
+                pad = int(0.06 * self.h)
+                x0, y0 = max(0, int(bb[0]) - pad), max(0, int(bb[1]) - pad)
+                x1, y1 = min(self.w, int(bb[2]) + pad + 1), min(self.h, int(bb[3]) + pad + 1)
+                if x1 - x0 < 2 or y1 - y0 < 2:
+                    continue
+                png = self.page.screenshot(omit_background=True, type="png",
+                                           clip={"x": x0, "y": y0, "width": x1 - x0, "height": y1 - y0})
                 img = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_UNCHANGED).astype(np.float32)
+                hh, ww = min(img.shape[0], y1 - y0), min(img.shape[1], x1 - x0)
+                img = img[:hh, :ww]
                 a = img[:, :, 3:4] / 255.0
-                acc[:, :, :3] += img[:, :, :3] * a
-                acc[:, :, 3:4] += a
+                acc[y0:y0 + hh, x0:x0 + ww, :3] += img[:, :, :3] * a
+                acc[y0:y0 + hh, x0:x0 + ww, 3:4] += a
             acc /= ss
             a = np.clip(acc[:, :, 3:4], 1e-6, 1)
             rgb = np.where(acc[:, :, 3:4] > 1e-4, acc[:, :, :3] / a, 0)
