@@ -19,6 +19,7 @@ until the owner reviews this folder and we promote parts of it into `docs/`.
 | `03_PREMIUM_STYLE_BIBLE.md` | The proposed new house style: what every video must have, with per-game variants. |
 | `04_TECH_ARCHITECTURE.md` | Which tools to add on the Mac and why. Options are compared, with a recommendation. |
 | `05_ROADMAP.md` | Build order in phases, each with a test the owner can watch. Includes the new quality bar. |
+| `07_PREMIUM_TITLES_AND_SLOWMO.md` | **BUILT:** AI slow motion (RIFE) + motion-graphics title engine, with measurements and usage |
 | `06_OWNER_CHECKLIST.md` | What the owner needs to install, decide and send when back in the office. |
 
 ## The plan in one paragraph

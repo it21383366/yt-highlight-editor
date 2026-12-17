@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!--
+  Premium motion-graphics kit (rendered frame-by-frame by hl/mograph.py in headless Chrome).
+  Every template is a pure function of time: init(params) builds the DOM once, seek(t) sets every
+  style for time t (seconds). No CSS animations/transitions, so renders are deterministic and can be
+  sampled several times per frame for real motion blur.
+  Principles used (draft/07): eased (never linear) motion, overshoot-and-settle, staggered letters,
+  mask reveals, follow-through on secondary elements, one easing family per kit, max 2 elements moving
+  at once, every element exits faster than it entered.
+-->
+<style>
+@font-face{font-family:Anton;src:url(../fonts/ofl/Anton-Regular.ttf)}
+@font-face{font-family:Bebas;src:url(../fonts/ofl/BebasNeue-Regular.ttf)}
+@font-face{font-family:Mont;src:url(../fonts/ofl/Montserrat-Variable.ttf);font-weight:100 900}
+@font-face{font-family:Saira;src:url(../fonts/ofl/SairaCondensed-Bold.ttf);font-weight:700}
+@font-face{font-family:SairaSB;src:url(../fonts/ofl/SairaCondensed-SemiBold.ttf)}
+@font-face{font-family:Archivo;src:url(../fonts/ofl/ArchivoBlack-Regular.ttf)}
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+#stage{position:absolute;left:0;top:0;overflow:hidden}
+.abs{position:absolute}
+.mask{overflow:hidden;display:inline-block;vertical-align:bottom}
+.ch{display:inline-block;will-change:transform}
+</style></head>
+<body><div id="stage"></div>
+<script>
+// ---------------------------------------------------------------- easing + helpers
+const E = {
+  lin:u=>u,
+  outCubic:u=>1-Math.pow(1-u,3),
+  inCubic:u=>u*u*u,
+  inOutCubic:u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,
+  outQuint:u=>1-Math.pow(1-u,5),
+  outExpo:u=>u>=1?1:1-Math.pow(2,-10*u),
+  inExpo:u=>u<=0?0:Math.pow(2,10*u-10),
+  inOutExpo:u=>u<=0?0:u>=1?1:u<.5?Math.pow(2,20*u-10)/2:(2-Math.pow(2,-20*u+10))/2,
+  outBack:(u,s=1.45)=>1+(s+1)*Math.pow(u-1,3)+s*Math.pow(u-1,2),
+  spring:(u,z=0.38,w=13)=>u>=1?1:1-Math.exp(-z*w*u)*Math.cos(w*Math.sqrt(1-z*z)*u),
+};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,t0,d)=>clamp((t-t0)/d);              // 0..1 progress of a segment
+const mix=(a,b,u)=>a+(b-a)*u;
+const $=(tag,css={},parent=stage,html='')=>{const e=document.createElement(tag);e.className='abs';Object.assign(e.style,css);if(html)e.innerHTML=html;parent.appendChild(e);return e;};
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+let W=1920,H=1080,BR={},TPL=null,PR={};
+const stage=document.getElementById('stage');
+
+// brand kits: colours + fonts per game, so videos never look like one template
+const BRANDS={
+  vice:{a:'#FF3D8B',b:'#FF9A3D',c:'#19D3C5',ink:'#0B1026',paper:'#FFF4E6',grad:'linear-gradient(90deg,#FF3D8B 0%,#FF9A3D 100%)',head:'Anton',sub:'Mont',tag:'Saira'},
+  racing:{a:'#E10600',b:'#FFFFFF',c:'#FFD400',ink:'#0A0A0A',paper:'#FFFFFF',grad:'linear-gradient(90deg,#E10600,#FF5A1F)',head:'Archivo',sub:'Mont',tag:'Saira'},
+  tactical:{a:'#FF4655',b:'#ECE8E1',c:'#0FF0C8',ink:'#0F1923',paper:'#ECE8E1',grad:'linear-gradient(90deg,#FF4655,#FF8C61)',head:'Bebas',sub:'Mont',tag:'SairaSB'},
+  horror:{a:'#C8102E',b:'#D9D4C7',c:'#7A8B8C',ink:'#050505',paper:'#D9D4C7',grad:'linear-gradient(90deg,#5E0B15,#C8102E)',head:'Bebas',sub:'Mont',tag:'SairaSB'},
+  blocky:{a:'#5BD45B',b:'#FFD447',c:'#4FB3FF',ink:'#1B1B1B',paper:'#FFFFFF',grad:'linear-gradient(90deg,#5BD45B,#4FB3FF)',head:'Archivo',sub:'Mont',tag:'Saira'},
+};
+
+// split text into masked, individually animatable characters
+function letters(parent,text,css={}){
+  const line=$('div',Object.assign({position:'relative',whiteSpace:'nowrap'},css),parent);
+  const chars=[];
+  for(const c of text){
+    const m=document.createElement('span');m.className='mask';
+    const s=document.createElement('span');s.className='ch';s.textContent=c===' '?'\u00A0':c;
+    m.appendChild(s);line.appendChild(m);chars.push(s);
+  }
+  return {line,chars};
+}
+
+// ---------------------------------------------------------------- templates
+const T={};
+
+// 1. EPISODE TITLE — tag line draws in, title letters rise from a mask with overshoot, gradient bar
+//    wipes, subtitle tracks in, light sweep across the title, everything exits up with acceleration.
+T.episode_title={dur:4.2,init(p){
+  const x=W*0.07,y=H*0.60;
+  this.g=$('div',{left:x+'px',top:y+'px'});
+  this.tag=$('div',{left:'0px',top:-H*0.215+'px',font:`${H*0.030}px ${BR.tag}`,letterSpacing:'0.32em',color:BR.paper,whiteSpace:'nowrap',display:'flex',alignItems:'center'},this.g);
+  this.tagLine=$('span',{position:'relative',display:'inline-block',height:H*0.004+'px',width:'0px',background:BR.grad,marginRight:'0.8em'},this.tag);
+  this.tagTxt=$('span',{position:'relative'},this.tag,p.tag||'');
+  this.ttl=letters(this.g,(p.title||'').toUpperCase(),{left:'0px',top:-H*0.15+'px',font:`${H*0.15}px ${BR.head}`,color:'#fff',lineHeight:'1.0',textShadow:'0 6px 30px rgba(0,0,0,.45)'});
+  this.sweep=letters(this.g,(p.title||'').toUpperCase(),{position:'absolute',left:'0px',top:-H*0.15+'px',font:`${H*0.15}px ${BR.head}`,lineHeight:'1.0',color:'transparent'});
+  this.sweep.line.style.backgroundImage=`linear-gradient(105deg,rgba(255,255,255,0) 38%,${BR.b} 47%,#FFE9C9 50%,${BR.a} 53%,rgba(255,255,255,0) 62%)`;
+  this.sweep.line.style.backgroundSize='300% 100%';this.sweep.line.style.webkitBackgroundClip='text';this.sweep.line.style.backgroundClip='text';
+  this.bar=$('div',{left:'0px',top:H*0.018+'px',height:H*0.012+'px',width:W*0.42+'px',background:BR.grad,transformOrigin:'left center'},this.g);
+  this.sub=$('div',{left:'0px',top:H*0.05+'px',font:`600 ${H*0.034}px ${BR.sub}`,color:BR.paper,whiteSpace:'nowrap',textShadow:'0 3px 16px rgba(0,0,0,.6)'},this.g,(p.sub||'').toUpperCase());
+},seek(t){
+  const d=this.dur,out=P(t,d-0.55,0.55),eo=E.inExpo(out);
+  // tag: line grows then text fades/tracks
+  const lt=E.outExpo(P(t,0.05,0.5));this.tagLine.style.width=lt*H*0.06+'px';
+  const tt=E.outCubic(P(t,0.25,0.6));this.tagTxt.style.opacity=tt;this.tagTxt.style.letterSpacing=mix(0.9,0.32,tt)+'em';
+  // title letters
+  this.ttl.chars.forEach((c,i)=>{const u=P(t,0.18+i*0.035,0.75);c.style.transform=`translateY(${(1-E.outBack(u,1.6))*105}%)`;});
+  this.sweep.chars.forEach((c,i)=>{const u=P(t,0.18+i*0.035,0.75);c.style.transform=`translateY(${(1-E.outBack(u,1.6))*105}%)`;});
+  const sw=P(t,1.15,0.9);this.sweep.line.style.backgroundPosition=`${mix(130,-30,E.inOutCubic(sw))}% 0`;
+  // bar wipe with follow-through
+  const b=E.outExpo(P(t,0.45,0.7));this.bar.style.transform=`scaleX(${b})`;
+  const s=E.outQuint(P(t,0.7,0.8));this.sub.style.opacity=s;this.sub.style.letterSpacing=mix(0.6,0.06,s)+'em';
+  // exit: faster than entry, accelerate up
+  this.g.style.transform=`translateY(${-eo*H*0.08}px)`;this.g.style.opacity=1-E.inCubic(out);
+}};
+
+// 2. CHAPTER CARD — outlined giant number slides in, name rises, vertical gradient spine grows.
+T.chapter={dur:2.8,init(p){
+  const x=W*0.065,y=H*0.11;
+  this.g=$('div',{left:x+'px',top:y+'px'});
+  this.spine=$('div',{left:'0px',top:'0px',width:H*0.008+'px',height:H*0.19+'px',background:`linear-gradient(180deg,${BR.a},${BR.b})`,transformOrigin:'top'},this.g);
+  this.num=$('div',{left:H*0.035+'px',top:-H*0.03+'px',font:`${H*0.16}px ${BR.head}`,color:'transparent',webkitTextStroke:`${H*0.0028}px rgba(255,255,255,.85)`,lineHeight:'1'},this.g,p.num||'01');
+  this.name=letters(this.g,(p.title||'').toUpperCase(),{left:H*0.035+'px',top:H*0.115+'px',font:`${H*0.062}px ${BR.head}`,color:'#fff',textShadow:'0 4px 18px rgba(0,0,0,.55)'});
+  this.sub=$('div',{left:H*0.037+'px',top:H*0.19+'px',font:`${H*0.024}px ${BR.tag}`,letterSpacing:'0.28em',color:BR.a,whiteSpace:'nowrap'},this.g,(p.sub||'').toUpperCase());
+},seek(t){
+  const d=this.dur,out=E.inExpo(P(t,d-0.4,0.4));
+  this.spine.style.transform=`scaleY(${E.outExpo(P(t,0,0.5))})`;
+  const n=E.outExpo(P(t,0.08,0.7));this.num.style.transform=`translateX(${(1-n)*-H*0.12}px)`;this.num.style.opacity=n*0.9;
+  this.name.chars.forEach((c,i)=>{const u=P(t,0.22+i*0.025,0.55);c.style.transform=`translateY(${(1-E.outBack(u,1.3))*110}%)`;});
+  const s=E.outCubic(P(t,0.55,0.5));this.sub.style.opacity=s;this.sub.style.transform=`translateX(${(1-s)*20}px)`;
+  this.g.style.transform=`translateX(${-out*W*0.05}px)`;this.g.style.opacity=1-out;
+}};
+
+// 3. CASH / PROGRESS COUNTER — odometer digits roll on each change, glow pulse, delta pops.
+T.counter={dur:6,init(p){
+  this.ev=p.events||[{t:0,value:0}];this.dur=p.dur||this.dur;this.label=p.label||'CASH';
+  this.g=$('div',{right:W*0.035+'px',top:H*0.045+'px',textAlign:'right'});
+  this.lab=$('div',{position:'relative',font:`${H*0.022}px ${BR.tag}`,letterSpacing:'0.3em',color:BR.paper,opacity:.85},this.g,this.label);
+  this.box=$('div',{position:'relative',display:'flex',justifyContent:'flex-end',font:`${H*0.06}px ${BR.head}`,color:'#fff',lineHeight:H*0.08+'px',textShadow:'0 3px 14px rgba(0,0,0,.55)',height:H*0.08+'px',overflow:'hidden',webkitMaskImage:'linear-gradient(180deg,transparent 0%,#000 24%,#000 80%,transparent 100%)'},this.g);
+  this.delta=$('div',{position:'relative',font:`700 ${H*0.03}px ${BR.sub}`,color:BR.c,opacity:0,textShadow:'0 2px 10px rgba(0,0,0,.6)'},this.g);
+  this.cols=[];
+},valAt(t){let v=this.ev[0].value,prev=v,tc=-1;for(const e of this.ev){if(t>=e.t){prev=v;v=e.value;tc=e.t;}}return {v,prev,tc};},
+seek(t){
+  const ent=E.outExpo(P(t,0,0.6)),ex=E.inExpo(P(t,this.dur-0.4,0.4));
+  this.g.style.opacity=ent*(1-ex);this.g.style.transform=`translateX(${(1-ent)*60+ex*60}px)`;
+  const {v,prev,tc}=this.valAt(t);const u=tc>=0?E.outExpo(P(t,tc,0.9)):1;
+  const shown=fmt(v),old=fmt(prev);
+  if(this.cols.length!==shown.length){this.box.innerHTML='';this.cols=[];for(let i=0;i<shown.length;i++){const c=document.createElement('div');c.style.cssText="position:relative;display:flex;flex-direction:column;align-self:flex-start;flex:none";this.box.appendChild(c);this.cols.push(c);}}
+  const pad=old.padStart(shown.length,' ');
+  this.cols.forEach((c,i)=>{const a=pad[i],b=shown[i];
+    const k=shown.length-1-i,ui=tc>=0?E.outExpo(P(t,tc+k*0.05,0.8)):1;
+    if(/\d/.test(b)&&/\d/.test(a)&&a!==b){const da=+a,db=+b,steps=(db-da+10)%10||10;
+      let html='';for(let s=0;s<=steps;s++)html+=`<div style="height:${H*0.08}px;overflow:hidden">${(da+s)%10}</div>`;c.innerHTML=html;
+      c.style.transform=`translateY(${-ui*steps*H*0.08}px)`;}
+    else{c.innerHTML=`<div style="height:${H*0.08}px;overflow:hidden">${b===' '?'':b}</div>`;c.style.transform='none';}});
+  const pulse=tc>=0?Math.exp(-4*Math.max(0,t-tc)):0;
+  this.box.style.textShadow=`0 0 ${pulse*28}px ${BR.c}, 0 3px 14px rgba(0,0,0,.55)`;
+  this.box.style.transform=`scale(${1+0.08*pulse*Math.sin(Math.min(Math.PI,(t-tc)*9))})`;this.box.style.transformOrigin='right center';
+  if(tc>0&&t-tc<1.8){const dv=v-prev,du=P(t,tc,0.35),dout=P(t,tc+1.2,0.6);this.delta.textContent=(dv>=0?'+':'-')+fmt(Math.abs(dv)).slice(0);
+    this.delta.style.opacity=E.outCubic(du)*(1-dout);this.delta.style.transform=`translateY(${(1-E.outBack(du))*-14+dout*-10}px)`;}
+  else this.delta.style.opacity=0;
+}};
+
+// 4. TRACKED LABEL — pulsing dot on the subject, elbow line draws, label box reveals; follows a path.
+T.label={dur:3.2,init(p){
+  this.path=p.path||[[0,W/2,H/2]];
+  this.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');this.svg.setAttribute('width',W);this.svg.setAttribute('height',H);this.svg.style.cssText='position:absolute;left:0;top:0';stage.appendChild(this.svg);
+  const ns='http://www.w3.org/2000/svg';
+  this.ring=document.createElementNS(ns,'circle');this.ring.setAttribute('fill','none');this.ring.setAttribute('stroke',BR.paper);this.svg.appendChild(this.ring);
+  this.dot=document.createElementNS(ns,'circle');this.dot.setAttribute('fill',BR.a);this.svg.appendChild(this.dot);
+  this.ln=document.createElementNS(ns,'polyline');this.ln.setAttribute('fill','none');this.ln.setAttribute('stroke',BR.paper);this.ln.setAttribute('stroke-width',H*0.0022);this.svg.appendChild(this.ln);
+  this.box=$('div',{overflow:'hidden',whiteSpace:'nowrap'});
+  this.inner=$('div',{left:'0px',top:'0px',whiteSpace:'nowrap',padding:`${H*0.008}px ${H*0.016}px`,background:'rgba(11,16,38,.78)',borderLeft:`${H*0.005}px solid ${BR.a}`},this.box);
+  this.t1=$('div',{position:'relative',font:`${H*0.034}px ${BR.head}`,color:'#fff',letterSpacing:'0.03em'},this.inner,(p.title||'').toUpperCase());
+  this.t2=$('div',{position:'relative',font:`${H*0.02}px ${BR.tag}`,color:BR.a,letterSpacing:'0.25em'},this.inner,(p.sub||'').toUpperCase());
+  this.dir=p.dir||1;
+},at(t){const a=this.path;if(t<=a[0][0])return a[0].slice(1);for(let i=1;i<a.length;i++)if(t<=a[i][0]){const u=(t-a[i-1][0])/(a[i][0]-a[i-1][0]);return [mix(a[i-1][1],a[i][1],u),mix(a[i-1][2],a[i][2],u)];}return a[a.length-1].slice(1);},
+seek(t){
+  const [x,y]=this.at(t),d=this.dur,out=E.inExpo(P(t,d-0.35,0.35));
+  const r0=E.outBack(P(t,0,0.4));this.dot.setAttribute('cx',x);this.dot.setAttribute('cy',y);this.dot.setAttribute('r',H*0.008*r0*(1-out));
+  const pr=((t%1.1)/1.1);this.ring.setAttribute('cx',x);this.ring.setAttribute('cy',y);this.ring.setAttribute('r',H*(0.01+0.03*E.outCubic(pr)));this.ring.setAttribute('stroke-width',H*0.002);this.ring.setAttribute('opacity',(1-pr)*r0*(1-out));
+  const ex=x+this.dir*H*0.09,ey=y-H*0.09,ex2=ex+this.dir*H*0.06;
+  const lu=E.outExpo(P(t,0.15,0.5));
+  const pts=[[x,y],[mix(x,ex,clamp(lu*2)),mix(y,ey,clamp(lu*2))],[mix(ex,ex2,clamp(lu*2-1)),ey]];
+  this.ln.setAttribute('points',pts.map(q=>q.join(',')).join(' '));this.ln.setAttribute('opacity',1-out);
+  const bw=E.outExpo(P(t,0.45,0.6));this.inner.style.left='0';
+  this.box.style.left=(this.dir>0?ex2:ex2-this.inner.offsetWidth)+'px';this.box.style.top=(ey-this.inner.offsetHeight/2)+'px';
+  this.box.style.height=this.inner.offsetHeight+'px';this.box.style.width=bw*this.inner.offsetWidth+'px';this.box.style.opacity=1-out;
+}};
+
+// 5. SHORTS CAPTION — word-by-word pop, active word in brand gradient colour, heavy outline for phones.
+T.caption={dur:3,init(p){
+  this.words=(p.text||'').toUpperCase().split(/\s+/);this.dur=p.dur||this.dur;this.per=p.per||0.28;
+  const fs=p.size||H*0.052;
+  this.g=$('div',{left:'0px',width:W+'px',top:(p.y||0.24)*H+'px',textAlign:'center',font:`${fs}px ${BR.head}`,lineHeight:'1.12',color:'#fff',padding:`0 ${W*0.08}px`,boxSizing:'border-box'});
+  const o=fs*0.075;const sh=[];for(let a=0;a<16;a++){const r=a/16*2*Math.PI;sh.push(`${(Math.cos(r)*o).toFixed(1)}px ${(Math.sin(r)*o).toFixed(1)}px 0 #000`);}sh.push(`0 ${fs*0.12}px ${fs*0.2}px rgba(0,0,0,.6)`);
+  this.g.style.textShadow=sh.join(',');
+  this.ws=this.words.map(w=>{const s=document.createElement('span');s.style.cssText='display:inline-block;margin:0 0.14em';s.textContent=w;this.g.appendChild(s);return s;});
+},seek(t){
+  const out=E.inCubic(P(t,this.dur-0.25,0.25));
+  this.ws.forEach((s,i)=>{const t0=i*this.per,u=P(t,t0,0.32);s.style.transform=`scale(${mix(0.3,1,E.outBack(u,2.2))}) translateY(${(1-E.outCubic(u))*20}px)`;s.style.opacity=clamp(u*4);
+    const active=t>=t0&&(i==this.ws.length-1||t<t0+this.per*1.4);s.style.color=active?BR.b:'#fff';});
+  this.g.style.opacity=1-out;
+}};
+
+// 6. END CARD — dark vignette, big title, stat rows roll up one by one, next-episode tag.
+T.endcard={dur:5,init(p){
+  this.bg=$('div',{left:'0',top:'0',width:W+'px',height:H+'px',background:'radial-gradient(ellipse at 50% 55%,rgba(11,16,38,.55) 0%,rgba(11,16,38,.88) 70%)'});
+  this.ttl=letters(stage,(p.title||'').toUpperCase(),{left:'0px',width:W+'px',top:H*0.2+'px',textAlign:'center',font:`${H*0.12}px ${BR.head}`,color:'#fff',lineHeight:'1'});
+  this.bar=$('div',{left:(W/2-W*0.12)+'px',top:H*0.34+'px',width:W*0.24+'px',height:H*0.008+'px',background:BR.grad});
+  this.rows=(p.stats||[]).map((s,i)=>{const r=$('div',{left:(W/2-W*0.2)+'px',width:W*0.4+'px',top:H*(0.42+i*0.085)+'px',display:'flex',justifyContent:'space-between',font:`${H*0.04}px ${BR.head}`,color:'#fff'});
+    const a=document.createElement('span');a.style.cssText=`font:${H*0.026}px ${BR.tag};letter-spacing:.25em;color:${BR.paper};opacity:.8;align-self:center`;a.textContent=s.label.toUpperCase();
+    const b=document.createElement('span');b.style.color=i==0?BR.b:'#fff';r.appendChild(a);r.appendChild(b);return {r,b,s};});
+  this.next=$('div',{left:'0',width:W+'px',top:H*0.84+'px',textAlign:'center',font:`${H*0.026}px ${BR.tag}`,letterSpacing:'0.35em',color:BR.a},stage,(p.next||'').toUpperCase());
+},seek(t){
+  this.bg.style.opacity=E.outCubic(P(t,0,0.6));
+  this.ttl.chars.forEach((c,i)=>{const u=P(t,0.2+i*0.03,0.7);c.style.transform=`translateY(${(1-E.outBack(u,1.5))*105}%)`;});
+  this.bar.style.transform=`scaleX(${E.outExpo(P(t,0.6,0.7))})`;
+  this.rows.forEach((o,i)=>{const u=P(t,0.9+i*0.35,0.5),cu=E.outExpo(P(t,0.9+i*0.35,1.2));o.r.style.opacity=E.outCubic(u);o.r.style.transform=`translateY(${(1-E.outCubic(u))*24}px)`;
+    const v=o.s.value;o.b.textContent=typeof v==='number'?(o.s.money?fmt(v*cu):Math.round(v*cu).toLocaleString('en-US'))+(o.s.suffix||''):v;});
+  const n=E.outCubic(P(t,0.9+this.rows.length*0.35+0.3,0.6));this.next.style.opacity=n;this.next.style.letterSpacing=mix(0.7,0.35,n)+'em';
+}};
+
+// ---------------------------------------------------------------- runtime API used by hl/mograph.py
+window.setup=(name,params,w,h)=>{W=w;H=h;stage.style.width=W+'px';stage.style.height=H+'px';stage.innerHTML='';
+  BR=BRANDS[params.brand||'vice'];PR=params;TPL=Object.create(T[name]);if(params.dur)TPL.dur=params.dur;TPL.init(params);return TPL.dur;};
+window.seek=t=>{TPL.seek(t);return true;};
+window.fontsReady=()=>document.fonts.ready.then(()=>true);
+</script></body></html>

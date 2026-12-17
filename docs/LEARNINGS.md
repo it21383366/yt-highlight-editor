@@ -78,3 +78,15 @@ Format: date · stream/game · length · what worked · what was wrong · change
 - Likely causes: synthesized music/SFX, 720p30 source, subtitle-engine graphics, minterpolate slow-mo,
   thin episode story. Full research + plan in `draft/` (not adopted yet; owner to review).
 - Next session: get owner's reference videos + v9 feedback (draft/06_OWNER_CHECKLIST.md) before building.
+
+### 2026-12-17 · premium titles + AI slow motion built (owner: "do it, don't tell me can't")
+- Cloud container has headless Chrome + Playwright + onnxruntime + OpenCV 5 + ffmpeg 6, and can git-clone
+  public GitHub repos (release assets/HF are blocked). RIFE ONNX models were found committed in
+  Austat/ComfyUI-RIFE-ONNX; fonts from google/fonts (sparse clone).
+- `hl/rife.py`: RIFE 4.26 slow-mo + eased speed ramps; beats blend by 2-5 dB PSNR on GTA frames.
+  Bug found: resume compared meta with tuples vs JSON lists and wiped frames. Fixed via JSON round-trip.
+  Don't RIFE-blur normal-speed frames (doubles cost for nothing).
+- `assets/mograph/kit.html` + `hl/mograph.py`: HTML/CSS templates → Chrome frame-by-frame → 5-6 sub-frame
+  motion blur → ProRes 4444 alpha. Gotchas: flex children shrink (odometer digits vanished → flex:none);
+  white light-sweep on white text is invisible; label box measured while width 0 collapses (abs inner).
+- Demo: "Premium engine test 1" (titles before/after + slow-mo side-by-side) sent to owner. Waiting on feedback.
