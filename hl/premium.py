@@ -305,6 +305,11 @@ GRADES = {
             "colorbalance=rs=-0.02:gs=0.0:bs=0.03:rh=0.045:gh=0.01:bh=-0.035,"
             "curves=all='0/0 0.06/0.04 0.5/0.52 0.94/0.97 1/1',vignette=angle=0.35",
     "neutral": "eq=contrast=1.04:saturation=1.08",
+    # tactical shooters (Valorant/CS2): readability first. Mild contrast, clean whites, slightly cool
+    # shadows, saturation kept near game look so enemy outlines/abilities stay true. No vignette (HUD corners).
+    "tactical": "eq=contrast=1.06:saturation=1.06:gamma=0.99,"
+                "colorbalance=rs=-0.01:bs=0.02:rh=0.01:bh=-0.005,"
+                "curves=all='0/0 0.05/0.035 0.5/0.51 0.95/0.975 1/1'",
 }
 
 
@@ -349,7 +354,7 @@ def render(edl, work, out, log=print):
     return master(edl, fxv, audio, gfx, out, OW, OH, edl.get("grade", "vice"), log=log), info, events, total
 
 
-def master_vertical(fx_video, audio, graphics, out, grade="vice", crop=(160, 0, 960, 720), crf=17, log=print, tag=None):
+def master_vertical(fx_video, audio, graphics, out, grade="vice", crop=(160, 0, 960, 720), crf=17, log=print, tag=None, accent="0xFF3D8B"):
     """Shorts 1080x1920: sharp 4:3 gameplay band in the middle over a blurred, darkened fill of the same frame."""
     x, y, w, h = crop
     fh = int(round(1080 * h / w / 2)) * 2
@@ -359,7 +364,7 @@ def master_vertical(fx_video, audio, graphics, out, grade="vice", crop=(160, 0, 
              f"[a]scale=-2:1920:flags=bilinear,crop=1080:1920,boxblur=28:3,eq=brightness=-0.16:saturation=0.75[bg]",
              f"[b]crop={w}:{h}:{x}:{y},scale=1080:{fh}:flags=lanczos,cas=strength=0.6,{g}[fg]",
              f"[bg][fg]overlay=0:{top},format=yuv420p" + (
-                 f",drawbox=x=(iw-620)/2:y={top + fh + 120}:w=620:h=6:color=0xFF3D8B@0.9:t=fill,"
+                 f",drawbox=x=(iw-620)/2:y={top + fh + 120}:w=620:h=6:color={accent}@0.9:t=fill,"
                  f"drawtext=fontfile={REPO_FONTS}/SairaCondensed-Bold.ttf:text='{tag}':fontsize=44:fontcolor=0xFFF4E6:"
                  f"x=(w-tw)/2:y={top + fh + 150}:shadowcolor=black@0.6:shadowx=0:shadowy=3" if tag else "") + "[b0]"]
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(fx_video), "-i", str(audio)]

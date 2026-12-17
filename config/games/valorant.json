@@ -1,0 +1,24 @@
+{
+  "_doc": "Game kit (draft/13 §A, first real kit). Read by the episode script; see draft/11 §3 tactical shooters.",
+  "game": "Valorant",
+  "genre": ["tactical_shooter"],
+  "brand": "tactical",
+  "grade": "tactical",
+  "short_tag_accent": "0xFF4655",
+  "hud": {
+    "minimap": "top-left (never cover)",
+    "score_timer": "top-centre",
+    "killfeed": "top-right",
+    "abilities_health": "bottom-centre",
+    "free_zones": ["centre band y 0.12-0.30 for scoreboard", "lower-centre y 0.62-0.78 for badges/captions"]
+  },
+  "progress": "round score (us-them), clutch/ace count",
+  "episode_shape": "match_rounds: cold open (best clutch, non-graphic frame) -> title -> early rounds compressed -> momentum swing chapter -> clutch/ace chapter -> match point -> result freeze + stats endcard",
+  "signature": ["scoreboard at round transitions", "1vX / ACE / 4K badges", "silence + heartbeat before clutch final kill", "slow-mo only on the clutch-winning or ace kill", "jump-cut buy phase"],
+  "music_moods": ["hybrid trap", "edm", "dark electronic"],
+  "sfx_palette": ["whoosh_fast", "impact_bass", "tick_ui", "riser"],
+  "budgets": "shooter_tactical (draft/10 §J)",
+  "shorts_formats": ["clutch with 1vX badge", "ace in 20 s", "how did that hit (replay)", "funny fail"],
+  "licensed_music_risk": "low in-match; agent select/lobby music is Riot's - cut those sections",
+  "policy": "Valorant violence is stylised (no gore) - normal combat is fine in the open; still no close-up kill as the first frame of a Short/thumbnail"
+}

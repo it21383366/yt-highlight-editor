@@ -206,6 +206,52 @@ T.endcard={dur:5,init(p){
   const n=E.outCubic(P(t,0.9+this.rows.length*0.35+0.3,0.6));this.next.style.opacity=n;this.next.style.letterSpacing=mix(0.7,0.35,n)+'em';
 }};
 
+// 7. SCOREBOARD / ROUND TRACKER — compact match score for round-based games (Valorant, CS2, fighting
+//    sets, sports). Slanted team plates, digit flips up on change with a colour pulse, round label
+//    ticks. events:[{t,us,them,round}] in local seconds. side: left|right|center, y: top as fraction of H.
+//    Place it where the game HUD is empty (Valorant: side:'center', y:0.15, below the HUD score; the
+//    minimap owns the top-left). Show it at round transitions, not permanently.
+T.scoreboard={dur:5,init(p){
+  this.ev=p.events||[{t:0,us:0,them:0,round:1}];this.dur=p.dur||this.dur;
+  const x=p.side==='center'?W/2-H*0.21:p.side==='right'?W*(1-0.035)-H*0.42:W*0.035;
+  this.g=$('div',{left:x+'px',top:(p.y||0.055)*H+'px',width:H*0.42+'px',height:H*0.13+'px'});
+  this.lab=$('div',{left:'0px',top:'0px',font:`${H*0.021}px ${BR.tag}`,letterSpacing:'0.32em',color:BR.paper,opacity:.85,whiteSpace:'nowrap'},this.g);
+  const plate=(xx,col,name)=>{const pl=$('div',{left:xx+'px',top:H*0.035+'px',width:H*0.2+'px',height:H*0.08+'px',background:'rgba(15,25,35,.82)',transform:'skewX(-12deg)',overflow:'hidden',borderBottom:`${H*0.006}px solid ${col}`},this.g);
+    const nm=$('div',{left:H*0.016+'px',top:H*0.022+'px',font:`${H*0.024}px ${BR.tag}`,letterSpacing:'0.2em',color:col,transform:'skewX(12deg)'},pl,name);
+    const win=$('div',{right:H*0.02+'px',top:'0px',height:H*0.08+'px',width:H*0.07+'px',overflow:'hidden',transform:'skewX(12deg)'},pl);
+    const col2=$('div',{left:'0px',top:'0px',width:'100%',textAlign:'right',font:`${H*0.064}px ${BR.head}`,color:'#fff',lineHeight:H*0.08+'px'},win);
+    const glow=$('div',{left:'0px',top:'0px',width:'100%',height:'100%',background:col,opacity:0},pl);return {pl,col2,glow};};
+  this.A=plate(0,BR.c,p.us_name||'US');this.B=plate(H*0.215,BR.a,p.them_name||'THEM');
+},state(t){let cur=this.ev[0],prev=this.ev[0],tc=-1;for(const e of this.ev){if(t>=e.t){prev=cur;cur=e;tc=e.t;}}return {cur,prev,tc};},
+seek(t){
+  const ent=E.outExpo(P(t,0,0.55)),ex=E.inExpo(P(t,this.dur-0.4,0.4));
+  this.g.style.opacity=ent*(1-ex);this.g.style.transform=`translateY(${(1-ent)*-30+ex*-30}px)`;
+  const {cur,prev,tc}=this.state(t),k=tc>0?P(t,tc,0.55):1,ku=E.outExpo(k);
+  this.lab.textContent=`ROUND ${cur.round}`+(PR.mode?`  ·  ${PR.mode}`:'');
+  const one=(o,a,b)=>{const lh=H*0.08;if(a!==b&&tc>0){o.col2.innerHTML=`<div style="height:${lh}px">${a}</div><div style="height:${lh}px">${b}</div>`;o.col2.style.transform=`translateY(${-ku*lh}px)`;
+      const pu=Math.exp(-5*Math.max(0,t-tc));o.glow.style.opacity=0.55*pu*(t>=tc?1:0);}
+    else{o.col2.innerHTML=`<div style="height:${lh}px">${b}</div>`;o.col2.style.transform='none';o.glow.style.opacity=0;}};
+  one(this.A,prev.us,cur.us);one(this.B,prev.them,cur.them);
+}};
+
+// 8. BADGE — skill stamp ("1v3 CLUTCH", "ACE", "4K", "PERFECT", "NO-HIT"). Slanted plate slams in with
+//    overshoot + shake, gradient shine sweeps, small sub line tracks in, exits by squash-and-slide.
+T.badge={dur:2.4,init(p){
+  const cx=(p.x||0.5)*W,cy=(p.y||0.72)*H;this.dur=p.dur||this.dur;
+  this.g=$('div',{left:cx+'px',top:cy+'px'});
+  this.pl=$('div',{left:'0px',top:'0px',transform:'translate(-50%,-50%)',padding:`${H*0.012}px ${H*0.045}px`,background:BR.grad,whiteSpace:'nowrap',
+    clipPath:'polygon(4% 0,100% 0,96% 100%,0 100%)',font:`${H*(p.size||0.085)}px ${BR.head}`,color:'#fff',letterSpacing:'0.04em',lineHeight:'1.05',textShadow:'0 3px 0 rgba(0,0,0,.25)'},this.g,p.keepcase?(p.text||''):(p.text||'').toUpperCase());
+  this.shine=$('div',{left:'0px',top:'0px',width:'100%',height:'100%',background:'linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 65%)',backgroundSize:'300% 100%'},this.pl);
+  this.sub=$('div',{left:'0px',top:H*0.075+'px',transform:'translateX(-50%)',font:`${H*0.026}px ${BR.tag}`,letterSpacing:'0.3em',color:BR.paper,whiteSpace:'nowrap',textShadow:'0 2px 10px rgba(0,0,0,.7)'},this.g,(p.sub||'').toUpperCase());
+},seek(t){
+  const d=this.dur,u=P(t,0,0.32),s=mix(1.9,1,E.outBack(u,2.4)),out=E.inExpo(P(t,d-0.35,0.35));
+  const sh=Math.exp(-9*Math.max(0,t-0.3))*(t>0.3?1:0)*H*0.006*Math.sin(t*90);
+  this.pl.style.transform=`translate(-50%,-50%) translate(${sh+out*W*0.06}px,${sh*0.6}px) scale(${s*(1-0.25*out)},${s*(1+0.08*out)})`;
+  this.pl.style.opacity=clamp(u*3)*(1-out);
+  this.shine.style.backgroundPosition=`${mix(130,-30,E.inOutCubic(P(t,0.4,0.7)))}% 0`;
+  const su=E.outCubic(P(t,0.45,0.5));this.sub.style.opacity=su*(1-out);this.sub.style.letterSpacing=mix(0.8,0.3,su)+'em';
+}};
+
 // ---------------------------------------------------------------- runtime API used by hl/mograph.py
 window.setup=(name,params,w,h)=>{W=w;H=h;stage.style.width=W+'px';stage.style.height=H+'px';stage.innerHTML='';
   BR=BRANDS[params.brand||'vice'];PR=params;TPL=Object.create(T[name]);if(params.dur)TPL.dur=params.dur;TPL.init(params);return TPL.dur;};
