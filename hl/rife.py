@@ -40,7 +40,10 @@ def session(threads=None):
         so = ort.SessionOptions()
         so.intra_op_num_threads = threads or os.cpu_count() or 2
         so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-        prov = [p for p in ("CoreMLExecutionProvider", "CPUExecutionProvider") if p in ort.get_available_providers()]
+        # CPU is faster than CoreML for this graph on Apple Silicon (measured M5: 0.32 vs 0.87 s/frame at 720p,
+        # CoreML only takes 323/515 nodes). Opt in to CoreML with HL_COREML=1.
+        want = ("CoreMLExecutionProvider", "CPUExecutionProvider") if os.environ.get("HL_COREML") == "1" else ("CPUExecutionProvider",)
+        prov = [p for p in want if p in ort.get_available_providers()]
         _SESS = ort.InferenceSession(str(MODEL), so, providers=prov)
     return _SESS
 
