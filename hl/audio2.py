@@ -218,13 +218,13 @@ def music_cue(path, length, tl_start, tl_end, anchor=None, offset=0.0, gain_db=-
 
 
 # ----------------------------------------------------------------------------- master
-def loudnorm(in_wav, out_wav, target=-14.0, tp=-1.0):
+def loudnorm(in_wav, out_wav, target=-14.0, tp=-1.5):
     m = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(in_wav), "-af",
                         f"loudnorm=I={target}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     j = json.loads(m[m.rfind("{"):m.rfind("}") + 1])
     af = (f"loudnorm=I={target}:TP={tp}:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
           f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,"
-          f"alimiter=limit={db(tp - 0.3):.3f}:attack=2:release=50:level=false,aresample=48000")
+          f"alimiter=limit={db(tp - 0.5):.3f}:attack=2:release=50:level=false,aresample=48000")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(in_wav), "-af", af, "-c:a", "pcm_s24le", str(out_wav)], check=True)
     return j
