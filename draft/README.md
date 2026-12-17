@@ -20,6 +20,8 @@ until the owner reviews this folder and we promote parts of it into `docs/`.
 | `04_TECH_ARCHITECTURE.md` | Which tools to add on the Mac and why. Options are compared, with a recommendation. |
 | `05_ROADMAP.md` | Build order in phases, each with a test the owner can watch. Includes the new quality bar. |
 | `07_PREMIUM_TITLES_AND_SLOWMO.md` | **BUILT:** AI slow motion (RIFE) + motion-graphics title engine, with measurements and usage |
+| `08_PREMIUM_AUDIO.md` | **BUILT:** real music edited to picture (drops on payoffs), recorded SFX at sync points, dialogue ducking, stems |
+| `09_NEXT_LEVEL_PLAN.md` | Everything else to improve, ranked, and what test 2 already includes |
 | `06_OWNER_CHECKLIST.md` | What the owner needs to install, decide and send when back in the office. |
 
 ## The plan in one paragraph

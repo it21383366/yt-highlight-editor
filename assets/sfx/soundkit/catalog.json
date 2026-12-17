@@ -1,0 +1,2303 @@
+[
+{
+"name": "a-place-i-call-home",
+"embedded": false,
+"download": "https://soundza.com/soundkit/a-place-i-call-home.mp3"
+},
+{
+"name": "abstract-movement-riser",
+"file": "abstract-movement-riser.mp3",
+"durMs": "2000",
+"syncMs": "1728",
+"loop": "false",
+"title": "Abstract Movement Riser FX"
+},
+{
+"name": "accelerating-cinematic-riser",
+"file": "accelerating-cinematic-riser.mp3",
+"durMs": "2162",
+"syncMs": "869",
+"loop": "false",
+"title": "Accelerating Cinematic Riser"
+},
+{
+"name": "achievement-sparkle",
+"file": "achievement-sparkle.mp3",
+"durMs": "1759",
+"syncMs": "148",
+"loop": "false",
+"title": "Achievement Sparkle"
+},
+{
+"name": "affirmative-decision-chime",
+"file": "affirmative-decision-chime.mp3",
+"durMs": "169",
+"syncMs": "null",
+"loop": "false",
+"title": "Affirmative Decision Chime"
+},
+{
+"name": "aggressive-braam",
+"file": "aggressive-braam.mp3",
+"durMs": "2299",
+"syncMs": "182",
+"loop": "false",
+"title": "Aggressive Braam Hit"
+},
+{
+"name": "air-whoosh",
+"file": "air-whoosh.mp3",
+"durMs": "757",
+"syncMs": "71",
+"loop": "false",
+"title": "Air Whoosh"
+},
+{
+"name": "airy-shimmer-riser",
+"file": "airy-shimmer-riser.mp3",
+"durMs": "3060",
+"syncMs": "248",
+"loop": "false",
+"title": "Airy Shimmer Riser"
+},
+{
+"name": "airy-sweep",
+"file": "airy-sweep.mp3",
+"durMs": "3156",
+"syncMs": "298",
+"loop": "false",
+"title": "Airy Sweep"
+},
+{
+"name": "ambient-arp-pad",
+"embedded": false,
+"download": "https://soundza.com/soundkit/ambient-arp-pad.mp3"
+},
+{
+"name": "ascending-space-sweep",
+"file": "ascending-space-sweep.mp3",
+"durMs": "4576",
+"syncMs": "645",
+"loop": "false",
+"title": "Ascending Space Sweep"
+},
+{
+"name": "at-home",
+"embedded": false,
+"download": "https://soundza.com/soundkit/at-home.mp3"
+},
+{
+"name": "back-1",
+"file": "back-1.mp3",
+"durMs": "61",
+"syncMs": "null",
+"loop": "false",
+"title": "Back 1"
+},
+{
+"name": "bah-dum-tss-sting",
+"file": "bah-dum-tss-sting.mp3",
+"durMs": "2870",
+"syncMs": "102",
+"loop": "false",
+"title": "Bah Dum Tss Sting"
+},
+{
+"name": "bamboo-swing-transition",
+"file": "bamboo-swing-transition.mp3",
+"durMs": "426",
+"syncMs": "0",
+"loop": "false",
+"title": "Bamboo Swing Transition Effect"
+},
+{
+"name": "bamboo-swoosh-3",
+"file": "bamboo-swoosh-3.mp3",
+"durMs": "576",
+"syncMs": "0",
+"loop": "false",
+"title": "Bamboo Swoosh 3"
+},
+{
+"name": "bell-chime-synth",
+"file": "bell-chime-synth.mp3",
+"durMs": "667",
+"syncMs": "0",
+"loop": "false",
+"title": "Bell Chime Synth"
+},
+{
+"name": "big-sparkle-26",
+"file": "big-sparkle-26.mp3",
+"durMs": "2786",
+"syncMs": "null",
+"loop": "false",
+"title": "Big Sparkle 26"
+},
+{
+"name": "big-whoosh-swipe",
+"file": "big-whoosh-swipe.mp3",
+"durMs": "2960",
+"syncMs": "null",
+"loop": "false",
+"title": "Big Whoosh Swipe"
+},
+{
+"name": "book-page-flip",
+"file": "book-page-flip.mp3",
+"durMs": "1215",
+"syncMs": "499",
+"loop": "false",
+"title": "Book Page Flip 3"
+},
+{
+"name": "brass-fanfare-stinger",
+"file": "brass-fanfare-stinger.mp3",
+"durMs": "5941",
+"syncMs": "323",
+"loop": "false",
+"title": "Brass Fanfare Stinger"
+},
+{
+"name": "breath-whoosh",
+"file": "breath-whoosh.mp3",
+"durMs": "3249",
+"syncMs": "674",
+"loop": "false",
+"title": "Breath Whoosh"
+},
+{
+"name": "bright-bell-chime",
+"file": "bright-bell-chime.mp3",
+"durMs": "2519",
+"syncMs": "0",
+"loop": "false",
+"title": "Bright Bell Chime"
+},
+{
+"name": "bright-bell-synth-notification",
+"file": "bright-bell-synth-notification.mp3",
+"durMs": "774",
+"syncMs": "null",
+"loop": "false",
+"title": "Bright Bell Synth Notification"
+},
+{
+"name": "bright-cloth-swish",
+"file": "bright-cloth-swish.mp3",
+"durMs": "1200",
+"syncMs": "245",
+"loop": "false",
+"title": "Bright Cloth Swish"
+},
+{
+"name": "bright-notification-chime",
+"file": "bright-notification-chime.mp3",
+"durMs": "689",
+"syncMs": "0",
+"loop": "false",
+"title": "Bright Notification Chime"
+},
+{
+"name": "bright-ui-hover",
+"file": "bright-ui-hover.mp3",
+"durMs": "375",
+"syncMs": "0",
+"loop": "false",
+"title": "Bright UI Hover"
+},
+{
+"name": "bubble-1-2",
+"file": "bubble-1-2.mp3",
+"durMs": "696",
+"syncMs": "null",
+"loop": "false",
+"title": "Bubble 1"
+},
+{
+"name": "bubble-1",
+"file": "bubble-1.mp3",
+"durMs": "456",
+"syncMs": "0",
+"loop": "false",
+"title": "Bubble 1"
+},
+{
+"name": "bubble-pop-ui-tap",
+"file": "bubble-pop-ui-tap.mp3",
+"durMs": "309",
+"syncMs": "0",
+"loop": "false",
+"title": "Bubble Pop UI Tap"
+},
+{
+"name": "buzzer",
+"file": "buzzer.mp3",
+"durMs": "1920",
+"syncMs": "null",
+"loop": "false",
+"title": "Buzzer"
+},
+{
+"name": "camera-flash-clicks",
+"file": "camera-flash-clicks.mp3",
+"durMs": "5500",
+"syncMs": "281",
+"loop": "false",
+"title": "Camera Flash Clicks"
+},
+{
+"name": "camera-shutter-click",
+"file": "camera-shutter-click.mp3",
+"durMs": "6222",
+"syncMs": "201",
+"loop": "false",
+"title": "Camera Shutter Click"
+},
+{
+"name": "camera-shutter-flash",
+"file": "camera-shutter-flash.mp3",
+"durMs": "3046",
+"syncMs": "834",
+"loop": "false",
+"title": "Camera Shutter and Flash"
+},
+{
+"name": "camera-shutter-snap",
+"file": "camera-shutter-snap.mp3",
+"durMs": "540",
+"syncMs": "0",
+"loop": "false",
+"title": "Camera Shutter Snap"
+},
+{
+"name": "cartoon-balloon-pop",
+"file": "cartoon-balloon-pop.mp3",
+"durMs": "65",
+"syncMs": "0",
+"loop": "false",
+"title": "Cartoon Balloon Pop"
+},
+{
+"name": "cartoon-pop-up-appearance",
+"file": "cartoon-pop-up-appearance.mp3",
+"durMs": "1485",
+"syncMs": "0",
+"loop": "false",
+"title": "Cartoon Pop-Up Appearance"
+},
+{
+"name": "cartoon-pop",
+"file": "cartoon-pop.mp3",
+"durMs": "3086",
+"syncMs": "0",
+"loop": "false",
+"title": "Cartoon Pop"
+},
+{
+"name": "cartoon-ui-cancel",
+"file": "cartoon-ui-cancel.mp3",
+"durMs": "144",
+"syncMs": "null",
+"loop": "false",
+"title": "Cartoon UI Cancel"
+},
+{
+"name": "cartoon-wink-sparkle",
+"file": "cartoon-wink-sparkle.mp3",
+"durMs": "1271",
+"syncMs": "0",
+"loop": "false",
+"title": "Cartoon Wink Magic Sparkle"
+},
+{
+"name": "cash-register-closing",
+"file": "cash-register-closing.mp3",
+"durMs": "1884",
+"syncMs": "866",
+"loop": "false",
+"title": "Cash Register Closing"
+},
+{
+"name": "casual-afternoon",
+"embedded": false,
+"download": "https://soundza.com/soundkit/casual-afternoon.mp3"
+},
+{
+"name": "champagne-cork-pop",
+"file": "champagne-cork-pop.mp3",
+"durMs": "667",
+"syncMs": "0",
+"loop": "false",
+"title": "Champagne Cork Pop"
+},
+{
+"name": "chime-notification",
+"file": "chime-notification.mp3",
+"durMs": "319",
+"syncMs": "0",
+"loop": "false",
+"title": "Chime Notification"
+},
+{
+"name": "cinematic-braam",
+"file": "cinematic-braam.mp3",
+"durMs": "2299",
+"syncMs": "240",
+"loop": "false",
+"title": "Fast Cinematic Braam Hit"
+},
+{
+"name": "cinematic-crash-riser",
+"file": "cinematic-crash-riser.mp3",
+"durMs": "4291",
+"syncMs": "3826",
+"loop": "false",
+"title": "Cinematic Crash Riser"
+},
+{
+"name": "cinematic-dramatic-film-riser",
+"file": "cinematic-dramatic-film-riser.mp3",
+"durMs": "3000",
+"syncMs": "1899",
+"loop": "false",
+"title": "Cinematic Dramatic Film Riser"
+},
+{
+"name": "cinematic-strings-riser",
+"file": "cinematic-strings-riser.mp3",
+"durMs": "5625",
+"syncMs": "null",
+"loop": "false",
+"title": "Cinematic Strings Riser"
+},
+{
+"name": "cinematic-sub-drop",
+"file": "cinematic-sub-drop.mp3",
+"durMs": "6000",
+"syncMs": "0",
+"loop": "false",
+"title": "Cinematic Sub Drop"
+},
+{
+"name": "cinematic-synth-pad",
+"embedded": false,
+"download": "https://soundza.com/soundkit/cinematic-synth-pad.mp3"
+},
+{
+"name": "cinematic-tension-riser",
+"file": "cinematic-tension-riser.mp3",
+"durMs": "3833",
+"syncMs": "378",
+"loop": "false",
+"title": "Cinematic Tension Riser"
+},
+{
+"name": "classic-bleep-error-sound",
+"file": "classic-bleep-error-sound.mp3",
+"durMs": "2000",
+"syncMs": "null",
+"loop": "false",
+"title": "Classic Bleep/Error Sound"
+},
+{
+"name": "clean-digital-error",
+"file": "clean-digital-error.mp3",
+"durMs": "470",
+"syncMs": "null",
+"loop": "false",
+"title": "Clean Digital Error"
+},
+{
+"name": "clean-mouth-pop",
+"file": "clean-mouth-pop.mp3",
+"durMs": "627",
+"syncMs": "0",
+"loop": "false",
+"title": "Clean Mouth Pop"
+},
+{
+"name": "clicky-keyboard-click",
+"file": "clicky-keyboard-click.mp3",
+"durMs": "293",
+"syncMs": "0",
+"loop": "false",
+"title": "Clicky Keyboard Click"
+},
+{
+"name": "close-1",
+"file": "close-1.mp3",
+"durMs": "148",
+"syncMs": "null",
+"loop": "false",
+"title": "Close 1"
+},
+{
+"name": "close-2",
+"file": "close-2.mp3",
+"durMs": "314",
+"syncMs": "null",
+"loop": "false",
+"title": "Close 2"
+},
+{
+"name": "compressed-air-whoosh",
+"file": "compressed-air-whoosh.mp3",
+"durMs": "509",
+"syncMs": "103",
+"loop": "false",
+"title": "Compressed Air Whoosh"
+},
+{
+"name": "computer-error-beep",
+"file": "computer-error-beep.mp3",
+"durMs": "310",
+"syncMs": "0",
+"loop": "false",
+"title": "Computer Error Beep"
+},
+{
+"name": "computer-keyboard-click",
+"file": "computer-keyboard-click.mp3",
+"durMs": "229",
+"syncMs": "0",
+"loop": "false",
+"title": "Computer Keyboard Click"
+},
+{
+"name": "confirm-ui-beep",
+"file": "confirm-ui-beep.mp3",
+"durMs": "271",
+"syncMs": "0",
+"loop": "false",
+"title": "Confirm UI Beep"
+},
+{
+"name": "confirm-ui-chime",
+"file": "confirm-ui-chime.mp3",
+"durMs": "1600",
+"syncMs": "0",
+"loop": "false",
+"title": "Confirm UI Chime"
+},
+{
+"name": "confirmation-1",
+"file": "confirmation-1.mp3",
+"durMs": "290",
+"syncMs": "null",
+"loop": "false",
+"title": "Confirmation 1"
+},
+{
+"name": "countdown-beeper",
+"file": "countdown-beeper.mp3",
+"durMs": "5386",
+"syncMs": "0",
+"loop": "false",
+"title": "Countdown Beeper"
+},
+{
+"name": "cover-paper-tear-1",
+"file": "cover-paper-tear-1.mp3",
+"durMs": "1262",
+"syncMs": "148",
+"loop": "false",
+"title": "Cover Paper Tear 1"
+},
+{
+"name": "crisp-block-click",
+"file": "crisp-block-click.mp3",
+"durMs": "758",
+"syncMs": "0",
+"loop": "false",
+"title": "Crisp Block Click"
+},
+{
+"name": "crisp-mouth-pop",
+"file": "crisp-mouth-pop.mp3",
+"durMs": "287",
+"syncMs": "0",
+"loop": "false",
+"title": "Crisp Mouth Pop"
+},
+{
+"name": "crowd-clapping",
+"file": "crowd-clapping.mp3",
+"durMs": "5221",
+"syncMs": "639",
+"loop": "false",
+"title": "Crowd Clapping Crisp"
+},
+{
+"name": "crystal-shimmer",
+"file": "crystal-shimmer.mp3",
+"durMs": "3982",
+"syncMs": "15",
+"loop": "false",
+"title": "Crystal Shimmer"
+},
+{
+"name": "crystalline-shimmer-sting",
+"file": "crystalline-shimmer-sting.mp3",
+"durMs": "2168",
+"syncMs": "0",
+"loop": "false",
+"title": "Crystalline Shimmer Sting"
+},
+{
+"name": "cute-pop-up-zip",
+"file": "cute-pop-up-zip.mp3",
+"durMs": "1595",
+"syncMs": "0",
+"loop": "false",
+"title": "Cute Pop-Up Zip"
+},
+{
+"name": "cute-ui-confirm",
+"file": "cute-ui-confirm.mp3",
+"durMs": "499",
+"syncMs": "0",
+"loop": "false",
+"title": "Cute UI Confirm"
+},
+{
+"name": "cyberpunk-moonlight-sonata",
+"embedded": false,
+"download": "https://soundza.com/soundkit/cyberpunk-moonlight-sonata.mp3"
+},
+{
+"name": "cymbal-reverse-riser",
+"file": "cymbal-reverse-riser.mp3",
+"durMs": "2902",
+"syncMs": "2739",
+"loop": "false",
+"title": "Cymbal Reverse Riser FX"
+},
+{
+"name": "cymbal-scrape",
+"file": "cymbal-scrape.mp3",
+"durMs": "2783",
+"syncMs": "null",
+"loop": "false",
+"title": "Cymbal Scrape"
+},
+{
+"name": "deep-bass-thump",
+"file": "deep-bass-thump.mp3",
+"durMs": "1578",
+"syncMs": "0",
+"loop": "false",
+"title": "Deep Bass Thump"
+},
+{
+"name": "deep-sub-drop",
+"file": "deep-sub-drop.mp3",
+"durMs": "1000",
+"syncMs": "null",
+"loop": "false",
+"title": "Deep Sub Drop"
+},
+{
+"name": "digital-click",
+"file": "digital-click.mp3",
+"durMs": "216",
+"syncMs": "0",
+"loop": "false",
+"title": "Digital Click"
+},
+{
+"name": "digital-glitch-hit",
+"file": "digital-glitch-hit.mp3",
+"durMs": "600",
+"syncMs": "null",
+"loop": "false",
+"title": "Digital Glitch Hit"
+},
+{
+"name": "digital-glitch-transition",
+"file": "digital-glitch-transition.mp3",
+"durMs": "344",
+"syncMs": "null",
+"loop": "false",
+"title": "Glitchy Digital Transition"
+},
+{
+"name": "digital-textured-riser",
+"file": "digital-textured-riser.mp3",
+"durMs": "5455",
+"syncMs": "4081",
+"loop": "false",
+"title": "Digital Textured Riser"
+},
+{
+"name": "digital-zap",
+"file": "digital-zap.mp3",
+"durMs": "1723",
+"syncMs": "0",
+"loop": "false",
+"title": "Digital Zap"
+},
+{
+"name": "distant-bass-boom",
+"file": "distant-bass-boom.mp3",
+"durMs": "3320",
+"syncMs": "0",
+"loop": "false",
+"title": "Distant Bass Boom"
+},
+{
+"name": "distant-star-sparkle",
+"file": "distant-star-sparkle.mp3",
+"durMs": "3040",
+"syncMs": "0",
+"loop": "false",
+"title": "Distant Star Sparkle"
+},
+{
+"name": "drop-1",
+"file": "drop-1.mp3",
+"durMs": "109",
+"syncMs": "5",
+"loop": "false",
+"title": "Drop 1"
+},
+{
+"name": "drop-2",
+"file": "drop-2.mp3",
+"durMs": "188",
+"syncMs": "0",
+"loop": "false",
+"title": "Drop 2"
+},
+{
+"name": "dslr-camera-shots",
+"file": "dslr-camera-shots.mp3",
+"durMs": "2441",
+"syncMs": "null",
+"loop": "false",
+"title": "DSLR Camera Shots"
+},
+{
+"name": "dubbed-sub-drop",
+"file": "dubbed-sub-drop.mp3",
+"durMs": "5421",
+"syncMs": "null",
+"loop": "false",
+"title": "Dubbed Sub Drop"
+},
+{
+"name": "dubstep-drum-roll",
+"file": "dubstep-drum-roll.mp3",
+"durMs": "1714",
+"syncMs": "null",
+"loop": "false",
+"title": "Dubstep Drum Roll"
+},
+{
+"name": "echoed-pitch-bend-sweep",
+"file": "echoed-pitch-bend-sweep.mp3",
+"durMs": "1440",
+"syncMs": "0",
+"loop": "false",
+"title": "Echoed Pitch Bend Sweep"
+},
+{
+"name": "emotional-piano",
+"embedded": false,
+"download": "https://soundza.com/soundkit/emotional-piano.mp3"
+},
+{
+"name": "epic-descending-riser",
+"file": "epic-descending-riser.mp3",
+"durMs": "4430",
+"syncMs": "387",
+"loop": "false",
+"title": "Epic Descending Riser"
+},
+{
+"name": "error-1",
+"file": "error-1.mp3",
+"durMs": "162",
+"syncMs": "0",
+"loop": "false",
+"title": "Error 1"
+},
+{
+"name": "error-5",
+"file": "error-5.mp3",
+"durMs": "497",
+"syncMs": "0",
+"loop": "false",
+"title": "Error 5"
+},
+{
+"name": "error-beep",
+"file": "error-beep.mp3",
+"durMs": "420",
+"syncMs": "null",
+"loop": "false",
+"title": "Error Beep"
+},
+{
+"name": "error-notification-tone",
+"file": "error-notification-tone.mp3",
+"durMs": "462",
+"syncMs": "null",
+"loop": "false",
+"title": "Error Notification Tone"
+},
+{
+"name": "error-wrong-action",
+"file": "error-wrong-action.mp3",
+"durMs": "397",
+"syncMs": "null",
+"loop": "false",
+"title": "Error Wrong Action"
+},
+{
+"name": "explosive-impact-whoosh",
+"file": "explosive-impact-whoosh.mp3",
+"durMs": "2561",
+"syncMs": "44",
+"loop": "false",
+"title": "Explosive Impact Whoosh"
+},
+{
+"name": "fail-party-horn-wah-wah",
+"file": "fail-party-horn-wah-wah.mp3",
+"durMs": "2973",
+"syncMs": "null",
+"loop": "false",
+"title": "Fail Party Horn Wah-Wah"
+},
+{
+"name": "fairy-dust-shimmer",
+"file": "fairy-dust-shimmer.mp3",
+"durMs": "5500",
+"syncMs": "null",
+"loop": "false",
+"title": "Fairy Dust Shimmer"
+},
+{
+"name": "fantasy-ui-chime",
+"file": "fantasy-ui-chime.mp3",
+"durMs": "1352",
+"syncMs": "75",
+"loop": "false",
+"title": "Fantasy UI Chime"
+},
+{
+"name": "fast-ascend-riser",
+"file": "fast-ascend-riser.mp3",
+"durMs": "453",
+"syncMs": "48",
+"loop": "false",
+"title": "Fast Ascend Riser"
+},
+{
+"name": "fast-cloth-swish",
+"file": "fast-cloth-swish.mp3",
+"durMs": "601",
+"syncMs": "0",
+"loop": "false",
+"title": "Fast Cloth Swish"
+},
+{
+"name": "fast-cloth-whoosh",
+"file": "fast-cloth-whoosh.mp3",
+"durMs": "549",
+"syncMs": "0",
+"loop": "false",
+"title": "Fast Cloth Whoosh"
+},
+{
+"name": "fast-metal-whoosh",
+"file": "fast-metal-whoosh.mp3",
+"durMs": "326",
+"syncMs": "0",
+"loop": "false",
+"title": "Fast Metal Whoosh"
+},
+{
+"name": "field-of-dreams",
+"embedded": false,
+"download": "https://soundza.com/soundkit/field-of-dreams.mp3"
+},
+{
+"name": "filtered-sci-fi-riser",
+"file": "filtered-sci-fi-riser.mp3",
+"durMs": "3333",
+"syncMs": "1075",
+"loop": "false",
+"title": "Filtered Sci-Fi Riser"
+},
+{
+"name": "filtered-sweep-in-c",
+"file": "filtered-sweep-in-c.mp3",
+"durMs": "6000",
+"syncMs": "1087",
+"loop": "false",
+"title": "Filtered Sweep in C"
+},
+{
+"name": "filtering-build-riser",
+"file": "filtering-build-riser.mp3",
+"durMs": "6931",
+"syncMs": "null",
+"loop": "false",
+"title": "Filtering Build Riser"
+},
+{
+"name": "finger-snap",
+"file": "finger-snap.mp3",
+"durMs": "318",
+"syncMs": "0",
+"loop": "false",
+"title": "Clean Finger Snap"
+},
+{
+"name": "first-light-particles",
+"embedded": false,
+"download": "https://soundza.com/soundkit/first-light-particles.mp3"
+},
+{
+"name": "flowerbed-fields",
+"embedded": false,
+"download": "https://soundza.com/soundkit/flowerbed-fields.mp3"
+},
+{
+"name": "funky-morph-swoosh",
+"file": "funky-morph-swoosh.mp3",
+"durMs": "2319",
+"syncMs": "971",
+"loop": "false",
+"title": "Funky Morph Swoosh"
+},
+{
+"name": "game-show-buzzer",
+"file": "game-show-buzzer.mp3",
+"durMs": "1530",
+"syncMs": "null",
+"loop": "false",
+"title": "Game Show Buzzer"
+},
+{
+"name": "gated-noise-riser",
+"file": "gated-noise-riser.mp3",
+"durMs": "5799",
+"syncMs": "3591",
+"loop": "false",
+"title": "Gated Noise Riser"
+},
+{
+"name": "glass-3",
+"file": "glass-3.mp3",
+"durMs": "121",
+"syncMs": "0",
+"loop": "false",
+"title": "Glass 3"
+},
+{
+"name": "glass-ding",
+"file": "glass-ding.mp3",
+"durMs": "550",
+"syncMs": "0",
+"loop": "false",
+"title": "Glass Ding"
+},
+{
+"name": "glassy-reverse-sweep",
+"file": "glassy-reverse-sweep.mp3",
+"durMs": "751",
+"syncMs": "320",
+"loop": "false",
+"title": "Glassy Reverse Sweep"
+},
+{
+"name": "glassy-shimmer",
+"file": "glassy-shimmer.mp3",
+"durMs": "1954",
+"syncMs": "0",
+"loop": "false",
+"title": "Glassy Shimmer"
+},
+{
+"name": "glassy-tension-riser",
+"file": "glassy-tension-riser.mp3",
+"durMs": "2661",
+"syncMs": "1684",
+"loop": "false",
+"title": "Glassy Tension Riser in D"
+},
+{
+"name": "glitch-transition-fx",
+"file": "glitch-transition-fx.mp3",
+"durMs": "520",
+"syncMs": "110",
+"loop": "false",
+"title": "Glitch Transition FX"
+},
+{
+"name": "glitchy-beepy-digital-static",
+"file": "glitchy-beepy-digital-static.mp3",
+"durMs": "2952",
+"syncMs": "null",
+"loop": "false",
+"title": "Glitchy Beepy Digital Static"
+},
+{
+"name": "glitchy-digital-hit",
+"file": "glitchy-digital-hit.mp3",
+"durMs": "1400",
+"syncMs": "0",
+"loop": "false",
+"title": "Glitchy Digital Hit"
+},
+{
+"name": "glitchy-impact",
+"file": "glitchy-impact.mp3",
+"durMs": "810",
+"syncMs": "0",
+"loop": "false",
+"title": "Glitchy Impact"
+},
+{
+"name": "glitchy-robotic-whoosh",
+"file": "glitchy-robotic-whoosh.mp3",
+"durMs": "928",
+"syncMs": "null",
+"loop": "false",
+"title": "Glitchy Robotic Whoosh"
+},
+{
+"name": "glitchy-sci-fi-sweep",
+"file": "glitchy-sci-fi-sweep.mp3",
+"durMs": "6703",
+"syncMs": "null",
+"loop": "false",
+"title": "Glitchy Sci-Fi Sweep"
+},
+{
+"name": "glitchy-synth-hit",
+"file": "glitchy-synth-hit.mp3",
+"durMs": "395",
+"syncMs": "null",
+"loop": "false",
+"title": "Glitchy Synth Hit"
+},
+{
+"name": "glockenspiel-chime",
+"file": "glockenspiel-chime.mp3",
+"durMs": "1463",
+"syncMs": "0",
+"loop": "false",
+"title": "Glockenspiel Chime"
+},
+{
+"name": "glockenspiel-success-chime",
+"file": "glockenspiel-success-chime.mp3",
+"durMs": "2534",
+"syncMs": "0",
+"loop": "false",
+"title": "Glockenspiel Success Chime"
+},
+{
+"name": "grimy-radio-static-texture",
+"file": "grimy-radio-static-texture.mp3",
+"durMs": "1753",
+"syncMs": "null",
+"loop": "false",
+"title": "Grimy Radio Static Texture"
+},
+{
+"name": "happy-adventure",
+"embedded": false,
+"download": "https://soundza.com/soundkit/happy-adventure.mp3"
+},
+{
+"name": "high-cello-bow-swoosh",
+"file": "high-cello-bow-swoosh.mp3",
+"durMs": "500",
+"syncMs": "0",
+"loop": "false",
+"title": "High Cello Bow Swoosh"
+},
+{
+"name": "high-chime-notification",
+"file": "high-chime-notification.mp3",
+"durMs": "324",
+"syncMs": "0",
+"loop": "false",
+"title": "High Chime Notification"
+},
+{
+"name": "high-whoosh-transition",
+"file": "high-whoosh-transition.mp3",
+"durMs": "2344",
+"syncMs": "16",
+"loop": "false",
+"title": "High Whoosh Transition"
+},
+{
+"name": "hit-4",
+"file": "hit-4.mp3",
+"durMs": "497",
+"syncMs": "0",
+"loop": "false",
+"title": "Hit 4"
+},
+{
+"name": "horn-fail-wah-wah-low",
+"file": "horn-fail-wah-wah-low.mp3",
+"durMs": "4278",
+"syncMs": "1144",
+"loop": "false",
+"title": "Horn Fail Wah-Wah Low"
+},
+{
+"name": "hot-spring-town",
+"embedded": false,
+"download": "https://soundza.com/soundkit/hot-spring-town.mp3"
+},
+{
+"name": "incorrect-buzzer",
+"file": "incorrect-buzzer.mp3",
+"durMs": "601",
+"syncMs": "null",
+"loop": "false",
+"title": "Incorrect Buzzer"
+},
+{
+"name": "insistent",
+"embedded": false,
+"download": "https://soundza.com/soundkit/insistent.mp3"
+},
+{
+"name": "level-complete-stinger",
+"file": "level-complete-stinger.mp3",
+"durMs": "3484",
+"syncMs": "null",
+"loop": "false",
+"title": "Level Complete Victory Stinger"
+},
+{
+"name": "level-up-success-fanfare",
+"file": "level-up-success-fanfare.mp3",
+"durMs": "3431",
+"syncMs": "0",
+"loop": "false",
+"title": "Level Up Success Fanfare"
+},
+{
+"name": "light-rope-whoosh",
+"file": "light-rope-whoosh.mp3",
+"durMs": "429",
+"syncMs": "0",
+"loop": "false",
+"title": "Light Rope Whoosh"
+},
+{
+"name": "light-switch-click-off",
+"file": "light-switch-click-off.mp3",
+"durMs": "361",
+"syncMs": "0",
+"loop": "false",
+"title": "Light Switch Click Off"
+},
+{
+"name": "light-switch-click",
+"file": "light-switch-click.mp3",
+"durMs": "520",
+"syncMs": "0",
+"loop": "false",
+"title": "Light Switch Click"
+},
+{
+"name": "lip-pop",
+"file": "lip-pop.mp3",
+"durMs": "6653",
+"syncMs": "20",
+"loop": "false",
+"title": "Lip Pop"
+},
+{
+"name": "lofi-reverse-riser",
+"file": "lofi-reverse-riser.mp3",
+"durMs": "2317",
+"syncMs": "2104",
+"loop": "false",
+"title": "Lo-Fi Reverse Riser"
+},
+{
+"name": "long-crash-cymbal",
+"file": "long-crash-cymbal.mp3",
+"durMs": "4074",
+"syncMs": "null",
+"loop": "false",
+"title": "Long Crash Cymbal"
+},
+{
+"name": "low-bubble-pop",
+"file": "low-bubble-pop.mp3",
+"durMs": "174",
+"syncMs": "0",
+"loop": "false",
+"title": "Low Bubble Pop"
+},
+{
+"name": "low-reversed-crash",
+"file": "low-reversed-crash.mp3",
+"durMs": "2687",
+"syncMs": "2394",
+"loop": "false",
+"title": "Low Reversed Crash Cymbal"
+},
+{
+"name": "magic-potion-cork-pop",
+"file": "magic-potion-cork-pop.mp3",
+"durMs": "642",
+"syncMs": "0",
+"loop": "false",
+"title": "Magic Potion Cork Pop"
+},
+{
+"name": "magic-shimmer-burst",
+"file": "magic-shimmer-burst.mp3",
+"durMs": "1609",
+"syncMs": "null",
+"loop": "false",
+"title": "Magic Shimmer Burst"
+},
+{
+"name": "magic-town",
+"embedded": false,
+"download": "https://soundza.com/soundkit/magic-town.mp3"
+},
+{
+"name": "magical-appearance-poof",
+"file": "magical-appearance-poof.mp3",
+"durMs": "5839",
+"syncMs": "null",
+"loop": "false",
+"title": "Magical Appearance Poof"
+},
+{
+"name": "magical-sparkle-shimmer",
+"file": "magical-sparkle-shimmer.mp3",
+"durMs": "6462",
+"syncMs": "667",
+"loop": "false",
+"title": "Magical Sparkle Shimmer"
+},
+{
+"name": "maximize-1",
+"file": "maximize-1.mp3",
+"durMs": "258",
+"syncMs": "null",
+"loop": "false",
+"title": "Maximize 1"
+},
+{
+"name": "mechanical-glitch-stutter",
+"file": "mechanical-glitch-stutter.mp3",
+"durMs": "3038",
+"syncMs": "null",
+"loop": "false",
+"title": "Mechanical Glitch Stutter"
+},
+{
+"name": "mechanical-keyboard-click",
+"file": "mechanical-keyboard-click.mp3",
+"durMs": "1280",
+"syncMs": "0",
+"loop": "false",
+"title": "Mechanical Keyboard Click"
+},
+{
+"name": "mechanical-keyboard-keystroke",
+"file": "mechanical-keyboard-keystroke.mp3",
+"durMs": "400",
+"syncMs": "0",
+"loop": "false",
+"title": "Mechanical Keyboard Keystroke"
+},
+{
+"name": "melodic-shimmer-sting",
+"file": "melodic-shimmer-sting.mp3",
+"durMs": "4284",
+"syncMs": "0",
+"loop": "false",
+"title": "Melodic Shimmer Sting"
+},
+{
+"name": "menu-selection-click",
+"file": "menu-selection-click.mp3",
+"durMs": "228",
+"syncMs": "0",
+"loop": "false",
+"title": "Menu Selection Click"
+},
+{
+"name": "metal-hammer-hit-1",
+"file": "metal-hammer-hit-1.mp3",
+"durMs": "2035",
+"syncMs": "0",
+"loop": "false",
+"title": "Metal Hammer Hit 1"
+},
+{
+"name": "metal-skimmer-whoosh",
+"file": "metal-skimmer-whoosh.mp3",
+"durMs": "1203",
+"syncMs": "237",
+"loop": "false",
+"title": "Metal Skimmer Whoosh"
+},
+{
+"name": "metallic-grate-hit",
+"file": "metallic-grate-hit.mp3",
+"durMs": "3246",
+"syncMs": "0",
+"loop": "false",
+"title": "Metallic Grate Hit"
+},
+{
+"name": "metallic-riser-hit",
+"file": "metallic-riser-hit.mp3",
+"durMs": "1925",
+"syncMs": "666",
+"loop": "false",
+"title": "Metallic Riser Hit"
+},
+{
+"name": "microwave-ding",
+"file": "microwave-ding.mp3",
+"durMs": "2929",
+"syncMs": "1381",
+"loop": "false",
+"title": "Microwave Ding"
+},
+{
+"name": "minimalist-sci-fi-ui-error",
+"file": "minimalist-sci-fi-ui-error.mp3",
+"durMs": "144",
+"syncMs": "null",
+"loop": "false",
+"title": "Minimalist Sci-Fi UI Error"
+},
+{
+"name": "minimize-1",
+"file": "minimize-1.mp3",
+"durMs": "258",
+"syncMs": "null",
+"loop": "false",
+"title": "Minimize 1"
+},
+{
+"name": "modern-ui-hover",
+"file": "modern-ui-hover.mp3",
+"durMs": "127",
+"syncMs": "null",
+"loop": "false",
+"title": "Modern UI Hover"
+},
+{
+"name": "money-bag-jingle",
+"file": "money-bag-jingle.mp3",
+"durMs": "1719",
+"syncMs": "98",
+"loop": "false",
+"title": "Money Bag Jingle"
+},
+{
+"name": "mouse-button-click",
+"file": "mouse-button-click.mp3",
+"durMs": "311",
+"syncMs": "0",
+"loop": "false",
+"title": "Mouse Button Click"
+},
+{
+"name": "mouse-click-crisp",
+"file": "mouse-click-crisp.mp3",
+"durMs": "304",
+"syncMs": "0",
+"loop": "false",
+"title": "Mouse Click Crisp"
+},
+{
+"name": "mouse-click",
+"file": "mouse-click.mp3",
+"durMs": "59",
+"syncMs": "0",
+"loop": "false",
+"title": "Mouse Click"
+},
+{
+"name": "mouse-release",
+"file": "mouse-release.mp3",
+"durMs": "69",
+"syncMs": "0",
+"loop": "false",
+"title": "Mouse Release"
+},
+{
+"name": "mouth-bubble-pop-2",
+"file": "mouth-bubble-pop-2.mp3",
+"durMs": "127",
+"syncMs": "0",
+"loop": "false",
+"title": "Mouth Bubble Pop 2"
+},
+{
+"name": "mouth-swoosh-sweep",
+"file": "mouth-swoosh-sweep.mp3",
+"durMs": "2684",
+"syncMs": "895",
+"loop": "false",
+"title": "Mouth Swoosh Sweep"
+},
+{
+"name": "muffled-sub-drop",
+"file": "muffled-sub-drop.mp3",
+"durMs": "3239",
+"syncMs": "0",
+"loop": "false",
+"title": "Muffled Sub Drop"
+},
+{
+"name": "noise-fade-riser",
+"file": "noise-fade-riser.mp3",
+"durMs": "3998",
+"syncMs": "3288",
+"loop": "false",
+"title": "Noise Fade Riser"
+},
+{
+"name": "noise-riser-sound-fx",
+"file": "noise-riser-sound-fx.mp3",
+"durMs": "3047",
+"syncMs": "2337",
+"loop": "false",
+"title": "Noise Riser Sound Fx"
+},
+{
+"name": "now-thats-automation",
+"embedded": false,
+"download": "https://soundza.com/soundkit/now-thats-automation.mp3"
+},
+{
+"name": "observing-the-star",
+"embedded": false,
+"download": "https://soundza.com/soundkit/observing-the-star.mp3"
+},
+{
+"name": "olympus-camera-shutter-click",
+"file": "olympus-camera-shutter-click.mp3",
+"durMs": "1562",
+"syncMs": "503",
+"loop": "false",
+"title": "Olympus Camera Shutter Click"
+},
+{
+"name": "open-1",
+"file": "open-1.mp3",
+"durMs": "148",
+"syncMs": "null",
+"loop": "false",
+"title": "Open 1"
+},
+{
+"name": "open-2",
+"file": "open-2.mp3",
+"durMs": "314",
+"syncMs": "null",
+"loop": "false",
+"title": "Open 2"
+},
+{
+"name": "orchestral-ending",
+"embedded": false,
+"download": "https://soundza.com/soundkit/orchestral-ending.mp3"
+},
+{
+"name": "orchestral-tension-riser",
+"file": "orchestral-tension-riser.mp3",
+"durMs": "2752",
+"syncMs": "1820",
+"loop": "false",
+"title": "Orchestral Tension Riser"
+},
+{
+"name": "organic-noise-riser",
+"file": "organic-noise-riser.mp3",
+"durMs": "3750",
+"syncMs": "3110",
+"loop": "false",
+"title": "Organic Noise Riser"
+},
+{
+"name": "paper-3",
+"file": "paper-3.mp3",
+"durMs": "550",
+"syncMs": "null",
+"loop": "false",
+"title": "Paper 3"
+},
+{
+"name": "paper-crumple",
+"file": "paper-crumple.mp3",
+"durMs": "1389",
+"syncMs": "null",
+"loop": "false",
+"title": "Paper Crumple"
+},
+{
+"name": "paper-rip",
+"file": "paper-rip.mp3",
+"durMs": "430",
+"syncMs": "0",
+"loop": "false",
+"title": "Paper Rip"
+},
+{
+"name": "paper-tear-8",
+"file": "paper-tear-8.mp3",
+"durMs": "511",
+"syncMs": "0",
+"loop": "false",
+"title": "Paper Tear 8"
+},
+{
+"name": "party-popper-pop-with-air-rush",
+"file": "party-popper-pop-with-air-rush.mp3",
+"durMs": "610",
+"syncMs": "0",
+"loop": "false",
+"title": "Party Popper Pop With Air Rush"
+},
+{
+"name": "peaceful-days",
+"embedded": false,
+"download": "https://soundza.com/soundkit/peaceful-days.mp3"
+},
+{
+"name": "phone-notification-chime",
+"file": "phone-notification-chime.mp3",
+"durMs": "1907",
+"syncMs": "0",
+"loop": "false",
+"title": "Phone Notification Chime"
+},
+{
+"name": "pizzicato-jingle-6",
+"file": "pizzicato-jingle-6.mp3",
+"durMs": "536",
+"syncMs": "null",
+"loop": "false",
+"title": "Pizzicato Jingle 6"
+},
+{
+"name": "plastic-ruler-swoosh",
+"file": "plastic-ruler-swoosh.mp3",
+"durMs": "1959",
+"syncMs": "0",
+"loop": "false",
+"title": "Plastic Ruler Swoosh"
+},
+{
+"name": "plastic-swipe-whoosh",
+"file": "plastic-swipe-whoosh.mp3",
+"durMs": "511",
+"syncMs": "0",
+"loop": "false",
+"title": "Plastic Swipe Whoosh"
+},
+{
+"name": "plop-2",
+"file": "plop-2.mp3",
+"durMs": "359",
+"syncMs": "0",
+"loop": "false",
+"title": "Plop 2"
+},
+{
+"name": "pop-lip-cork",
+"file": "pop-lip-cork.mp3",
+"durMs": "650",
+"syncMs": "0",
+"loop": "false",
+"title": "Pop Lip Cork"
+},
+{
+"name": "pop-up-notification-chime",
+"file": "pop-up-notification-chime.mp3",
+"durMs": "423",
+"syncMs": "null",
+"loop": "false",
+"title": "Pop-Up Notification Chime"
+},
+{
+"name": "popping-squeak",
+"file": "popping-squeak.mp3",
+"durMs": "1832",
+"syncMs": "0",
+"loop": "false",
+"title": "Popping Squeak"
+},
+{
+"name": "power-down-sweep",
+"file": "power-down-sweep.mp3",
+"durMs": "1728",
+"syncMs": "null",
+"loop": "false",
+"title": "Descending Power Down Sweep"
+},
+{
+"name": "power-of-the-beat",
+"embedded": false,
+"download": "https://soundza.com/soundkit/power-of-the-beat.mp3"
+},
+{
+"name": "power-up-apply-chime",
+"file": "power-up-apply-chime.mp3",
+"durMs": "1108",
+"syncMs": "0",
+"loop": "false",
+"title": "Power-Up Apply Chime"
+},
+{
+"name": "prairie-nights",
+"embedded": false,
+"download": "https://soundza.com/soundkit/prairie-nights.mp3"
+},
+{
+"name": "punch-swish",
+"file": "punch-swish.mp3",
+"durMs": "268",
+"syncMs": "0",
+"loop": "false",
+"title": "Crisp Punch Swish"
+},
+{
+"name": "question-1",
+"file": "question-1.mp3",
+"durMs": "491",
+"syncMs": "33",
+"loop": "false",
+"title": "Question 1"
+},
+{
+"name": "quick-air-whoosh",
+"file": "quick-air-whoosh.mp3",
+"durMs": "2064",
+"syncMs": "0",
+"loop": "false",
+"title": "Quick Air Whoosh"
+},
+{
+"name": "quick-finger-snap",
+"file": "quick-finger-snap.mp3",
+"durMs": "108",
+"syncMs": "0",
+"loop": "false",
+"title": "Quick Finger Snap"
+},
+{
+"name": "quick-wrong-buzzer",
+"file": "quick-wrong-buzzer.mp3",
+"durMs": "494",
+"syncMs": "null",
+"loop": "false",
+"title": "Quick Wrong Buzzer"
+},
+{
+"name": "radio-static-transition",
+"file": "radio-static-transition.mp3",
+"durMs": "4807",
+"syncMs": "null",
+"loop": "false",
+"title": "Radio Static Transition"
+},
+{
+"name": "record-rewind-whoosh",
+"file": "record-rewind-whoosh.mp3",
+"durMs": "2116",
+"syncMs": "null",
+"loop": "false",
+"title": "Record Rewind Whoosh"
+},
+{
+"name": "retro-menu-click",
+"file": "retro-menu-click.mp3",
+"durMs": "403",
+"syncMs": "0",
+"loop": "false",
+"title": "Retro Menu Click"
+},
+{
+"name": "reverberant-synth-bell",
+"file": "reverberant-synth-bell.mp3",
+"durMs": "6862",
+"syncMs": "0",
+"loop": "false",
+"title": "Reverberant Synth Bell"
+},
+{
+"name": "reverse-bell-sweep",
+"file": "reverse-bell-sweep.mp3",
+"durMs": "846",
+"syncMs": "577",
+"loop": "false",
+"title": "Bright Reverse Bell Sweep"
+},
+{
+"name": "reverse-cymbal-crash",
+"file": "reverse-cymbal-crash.mp3",
+"durMs": "3067",
+"syncMs": "2813",
+"loop": "false",
+"title": "Reverse Cymbal Crash"
+},
+{
+"name": "reverse-impact-riser",
+"file": "reverse-impact-riser.mp3",
+"durMs": "1987",
+"syncMs": "1781",
+"loop": "false",
+"title": "High Reverse Impact Riser"
+},
+{
+"name": "reverse-mallet-riser",
+"file": "reverse-mallet-riser.mp3",
+"durMs": "2972",
+"syncMs": "2779",
+"loop": "false",
+"title": "Reverse Mallet Riser C3"
+},
+{
+"name": "reverse-reverbed-breath-whoosh",
+"file": "reverse-reverbed-breath-whoosh.mp3",
+"durMs": "2367",
+"syncMs": "1290",
+"loop": "false",
+"title": "Reverse Reverbed Breath Whoosh"
+},
+{
+"name": "reverse-whoosh",
+"file": "reverse-whoosh.mp3",
+"durMs": "2000",
+"syncMs": "358",
+"loop": "false",
+"title": "Reverse Whoosh"
+},
+{
+"name": "reversed-clap-sweep",
+"file": "reversed-clap-sweep.mp3",
+"durMs": "1967",
+"syncMs": "453",
+"loop": "false",
+"title": "Reversed Clap Sweep"
+},
+{
+"name": "reversed-cymbal-crash",
+"file": "reversed-cymbal-crash.mp3",
+"durMs": "4672",
+"syncMs": "4536",
+"loop": "false",
+"title": "Reversed Cymbal Crash"
+},
+{
+"name": "reversing-noise-sweep",
+"file": "reversing-noise-sweep.mp3",
+"durMs": "2000",
+"syncMs": "283",
+"loop": "false",
+"title": "Reversing Noise Sweep"
+},
+{
+"name": "rollover-2",
+"file": "rollover-2.mp3",
+"durMs": "57",
+"syncMs": "0",
+"loop": "false",
+"title": "Rollover 2"
+},
+{
+"name": "roomy-finger-snap",
+"file": "roomy-finger-snap.mp3",
+"durMs": "1207",
+"syncMs": "0",
+"loop": "false",
+"title": "Roomy Finger Snap"
+},
+{
+"name": "sand-castles",
+"embedded": false,
+"download": "https://soundza.com/soundkit/sand-castles.mp3"
+},
+{
+"name": "sci-fi-glitch-blip",
+"file": "sci-fi-glitch-blip.mp3",
+"durMs": "531",
+"syncMs": "70",
+"loop": "false",
+"title": "Sci-Fi Glitch Blip"
+},
+{
+"name": "sci-fi-success-chime",
+"file": "sci-fi-success-chime.mp3",
+"durMs": "2273",
+"syncMs": "0",
+"loop": "false",
+"title": "Sci-Fi Success Chime"
+},
+{
+"name": "select-1",
+"file": "select-1.mp3",
+"durMs": "40",
+"syncMs": "0",
+"loop": "false",
+"title": "Select 1"
+},
+{
+"name": "sharp-mouse-click",
+"file": "sharp-mouse-click.mp3",
+"durMs": "264",
+"syncMs": "0",
+"loop": "false",
+"title": "Sharp Mouse Click"
+},
+{
+"name": "shimmering-harp-arpeggio",
+"file": "shimmering-harp-arpeggio.mp3",
+"durMs": "3840",
+"syncMs": "0",
+"loop": "false",
+"title": "Shimmering Harp Arpeggio"
+},
+{
+"name": "short-crash-cymbal",
+"file": "short-crash-cymbal.mp3",
+"durMs": "1450",
+"syncMs": "0",
+"loop": "false",
+"title": "Short Crash Cymbal"
+},
+{
+"name": "short-pop",
+"file": "short-pop.mp3",
+"durMs": "303",
+"syncMs": "0",
+"loop": "false",
+"title": "Pop 1"
+},
+{
+"name": "short-ui-click",
+"file": "short-ui-click.mp3",
+"durMs": "161",
+"syncMs": "0",
+"loop": "false",
+"title": "Short UI Click"
+},
+{
+"name": "sliding-trailer-whoosh",
+"file": "sliding-trailer-whoosh.mp3",
+"durMs": "1627",
+"syncMs": "406",
+"loop": "false",
+"title": "Sliding Trailer Whoosh"
+},
+{
+"name": "small-padlock-opening",
+"file": "small-padlock-opening.mp3",
+"durMs": "251",
+"syncMs": "0",
+"loop": "false",
+"title": "Small Padlock Opening"
+},
+{
+"name": "snare-drumroll",
+"file": "snare-drumroll.mp3",
+"durMs": "6242",
+"syncMs": "null",
+"loop": "false",
+"title": "Snare Drumroll"
+},
+{
+"name": "soft-keyboard-click",
+"file": "soft-keyboard-click.mp3",
+"durMs": "385",
+"syncMs": "11",
+"loop": "false",
+"title": "Soft Keyboard Click"
+},
+{
+"name": "soft-light-switch-click",
+"file": "soft-light-switch-click.mp3",
+"durMs": "467",
+"syncMs": "0",
+"loop": "false",
+"title": "Soft Light Switch Click"
+},
+{
+"name": "soft-mouse-click",
+"file": "soft-mouse-click.mp3",
+"durMs": "2329",
+"syncMs": "920",
+"loop": "false",
+"title": "Soft Mouse Click"
+},
+{
+"name": "soft-ui-button-click",
+"file": "soft-ui-button-click.mp3",
+"durMs": "697",
+"syncMs": "70",
+"loop": "false",
+"title": "Soft UI Button Click"
+},
+{
+"name": "soft-ui-tap",
+"file": "soft-ui-tap.mp3",
+"durMs": "415",
+"syncMs": "0",
+"loop": "false",
+"title": "Soft UI Tap"
+},
+{
+"name": "space-bar-keystroke",
+"file": "space-bar-keystroke.mp3",
+"durMs": "271",
+"syncMs": "0",
+"loop": "false",
+"title": "Space Bar Keystroke"
+},
+{
+"name": "space-swoosh",
+"file": "space-swoosh.mp3",
+"durMs": "1013",
+"syncMs": "169",
+"loop": "false",
+"title": "Space Swoosh"
+},
+{
+"name": "spacebar-keystroke",
+"file": "spacebar-keystroke.mp3",
+"durMs": "237",
+"syncMs": "0",
+"loop": "false",
+"title": "Spacebar Keystroke"
+},
+{
+"name": "sparkle-1",
+"file": "sparkle-1.mp3",
+"durMs": "1304",
+"syncMs": "0",
+"loop": "false",
+"title": "Sparkle 1"
+},
+{
+"name": "sparkle-shimmer",
+"file": "sparkle-shimmer.mp3",
+"durMs": "2769",
+"syncMs": "0",
+"loop": "false",
+"title": "Sparkle Shimmer"
+},
+{
+"name": "sparkling-star-shimmer",
+"file": "sparkling-star-shimmer.mp3",
+"durMs": "3540",
+"syncMs": "0",
+"loop": "false",
+"title": "Sparkling Star Shimmer 2"
+},
+{
+"name": "sports-buzzer",
+"file": "sports-buzzer.mp3",
+"durMs": "3347",
+"syncMs": "632",
+"loop": "false",
+"title": "Sports Buzzer"
+},
+{
+"name": "stadium-crowd-applause",
+"file": "stadium-crowd-applause.mp3",
+"durMs": "5828",
+"syncMs": "null",
+"loop": "false",
+"title": "Stadium Crowd Applause"
+},
+{
+"name": "standard-mouse-click",
+"file": "standard-mouse-click.mp3",
+"durMs": "1254",
+"syncMs": "0",
+"loop": "false",
+"title": "Standard Mouse Click"
+},
+{
+"name": "steel-drum-jingle-12",
+"file": "steel-drum-jingle-12.mp3",
+"durMs": "825",
+"syncMs": "null",
+"loop": "false",
+"title": "Steel Drum Jingle 12"
+},
+{
+"name": "strong-cymbal-riser",
+"file": "strong-cymbal-riser.mp3",
+"durMs": "3158",
+"syncMs": "2371",
+"loop": "false",
+"title": "Strong Cymbal Riser"
+},
+{
+"name": "stuttering-digital-glitch",
+"file": "stuttering-digital-glitch.mp3",
+"durMs": "661",
+"syncMs": "null",
+"loop": "false",
+"title": "Stuttering Digital Glitch"
+},
+{
+"name": "stuttering-glitch",
+"file": "stuttering-glitch.mp3",
+"durMs": "1755",
+"syncMs": "10",
+"loop": "false",
+"title": "Stuttering Glitch Noise"
+},
+{
+"name": "success-beep",
+"file": "success-beep.mp3",
+"durMs": "657",
+"syncMs": "59",
+"loop": "false",
+"title": "Success Beep"
+},
+{
+"name": "success-fanfare",
+"file": "success-fanfare.mp3",
+"durMs": "4467",
+"syncMs": "null",
+"loop": "false",
+"title": "Success Fanfare"
+},
+{
+"name": "summer-memories",
+"embedded": false,
+"download": "https://soundza.com/soundkit/summer-memories.mp3"
+},
+{
+"name": "super-slow-whoosh",
+"file": "super-slow-whoosh.mp3",
+"durMs": "934",
+"syncMs": "0",
+"loop": "false",
+"title": "Super Slow Whoosh"
+},
+{
+"name": "swipe-ui-transition",
+"file": "swipe-ui-transition.mp3",
+"durMs": "880",
+"syncMs": "8",
+"loop": "false",
+"title": "Swipe UI Transition"
+},
+{
+"name": "switch-1",
+"file": "switch-1.mp3",
+"durMs": "315",
+"syncMs": "0",
+"loop": "false",
+"title": "Switch 1"
+},
+{
+"name": "switch-14",
+"file": "switch-14.mp3",
+"durMs": "33",
+"syncMs": "0",
+"loop": "false",
+"title": "Switch 14"
+},
+{
+"name": "switch-30",
+"file": "switch-30.mp3",
+"durMs": "359",
+"syncMs": "41",
+"loop": "false",
+"title": "Switch 30"
+},
+{
+"name": "synthetic-bell-tone",
+"file": "synthetic-bell-tone.mp3",
+"durMs": "930",
+"syncMs": "0",
+"loop": "false",
+"title": "Synthetic Bell Tone"
+},
+{
+"name": "techno-drive",
+"embedded": false,
+"download": "https://soundza.com/soundkit/techno-drive.mp3"
+},
+{
+"name": "teleport-shimmer",
+"file": "teleport-shimmer.mp3",
+"durMs": "752",
+"syncMs": "null",
+"loop": "false",
+"title": "Teleport Shimmer"
+},
+{
+"name": "tick-1",
+"file": "tick-1.mp3",
+"durMs": "22",
+"syncMs": "5",
+"loop": "false",
+"title": "Tick 1"
+},
+{
+"name": "tight-snare-drumroll",
+"file": "tight-snare-drumroll.mp3",
+"durMs": "302",
+"syncMs": "null",
+"loop": "false",
+"title": "Tight Snare Drumroll"
+},
+{
+"name": "toggle-1",
+"file": "toggle-1.mp3",
+"durMs": "136",
+"syncMs": "0",
+"loop": "false",
+"title": "Toggle 1"
+},
+{
+"name": "toggle-2",
+"file": "toggle-2.mp3",
+"durMs": "136",
+"syncMs": "0",
+"loop": "false",
+"title": "Toggle 2"
+},
+{
+"name": "toggle-3",
+"file": "toggle-3.mp3",
+"durMs": "139",
+"syncMs": "0",
+"loop": "false",
+"title": "Toggle 3"
+},
+{
+"name": "toggle-switch",
+"file": "toggle-switch.mp3",
+"durMs": "424",
+"syncMs": "0",
+"loop": "false",
+"title": "Switch 38"
+},
+{
+"name": "two-tone-hint-chime",
+"file": "two-tone-hint-chime.mp3",
+"durMs": "265",
+"syncMs": "0",
+"loop": "false",
+"title": "Two-Tone Hint Chime"
+},
+{
+"name": "typewriter-ding",
+"file": "typewriter-ding.mp3",
+"durMs": "1056",
+"syncMs": "0",
+"loop": "false",
+"title": "Typewriter Ding"
+},
+{
+"name": "ui-chime",
+"file": "ui-chime.mp3",
+"durMs": "1865",
+"syncMs": "0",
+"loop": "false",
+"title": "UI Sound 10"
+},
+{
+"name": "ui-click",
+"file": "ui-click.mp3",
+"durMs": "48",
+"syncMs": "0",
+"loop": "false",
+"title": "UI Click"
+},
+{
+"name": "ui-hover-beep",
+"file": "ui-hover-beep.mp3",
+"durMs": "125",
+"syncMs": "0",
+"loop": "false",
+"title": "UI Hover Beep"
+},
+{
+"name": "ui-submit-click",
+"file": "ui-submit-click.mp3",
+"durMs": "276",
+"syncMs": "0",
+"loop": "false",
+"title": "UI Submit Click"
+},
+{
+"name": "ui-toggle-click",
+"file": "ui-toggle-click.mp3",
+"durMs": "284",
+"syncMs": "0",
+"loop": "false",
+"title": "UI Toggle Click"
+},
+{
+"name": "ui-toggle-switch-off",
+"file": "ui-toggle-switch-off.mp3",
+"durMs": "205",
+"syncMs": "0",
+"loop": "false",
+"title": "UI Toggle Switch Off"
+},
+{
+"name": "ui-toggle-switch-on",
+"file": "ui-toggle-switch-on.mp3",
+"durMs": "212",
+"syncMs": "0",
+"loop": "false",
+"title": "UI Toggle Switch On"
+},
+{
+"name": "uplifting-success-stinger",
+"file": "uplifting-success-stinger.mp3",
+"durMs": "3297",
+"syncMs": "0",
+"loop": "false",
+"title": "Uplifting Success Stinger"
+},
+{
+"name": "vhs-glitch",
+"file": "vhs-glitch.mp3",
+"durMs": "1206",
+"syncMs": "0",
+"loop": "false",
+"title": "Analog Glitch from VHS"
+},
+{
+"name": "vibraphone-sting",
+"file": "vibraphone-sting.mp3",
+"durMs": "5721",
+"syncMs": "0",
+"loop": "false",
+"title": "Vibraphone Sting"
+},
+{
+"name": "victory-fanfare-sting",
+"file": "victory-fanfare-sting.mp3",
+"durMs": "4880",
+"syncMs": "null",
+"loop": "false",
+"title": "Victory Fanfare Sting"
+},
+{
+"name": "vinyl-rewind",
+"file": "vinyl-rewind.mp3",
+"durMs": "515",
+"syncMs": "null",
+"loop": "false",
+"title": "Dark Vinyl Rewind"
+},
+{
+"name": "vinyl-scratch",
+"file": "vinyl-scratch.mp3",
+"durMs": "804",
+"syncMs": "null",
+"loop": "false",
+"title": "Vinyl Scratch"
+},
+{
+"name": "vocal-bubble-pop",
+"file": "vocal-bubble-pop.mp3",
+"durMs": "4207",
+"syncMs": "1509",
+"loop": "false",
+"title": "Vocal Bubble Pop"
+},
+{
+"name": "warm-crash-cymbal",
+"file": "warm-crash-cymbal.mp3",
+"durMs": "2838",
+"syncMs": "0",
+"loop": "false",
+"title": "Warm Crash Cymbal"
+},
+{
+"name": "warm-piano-bell",
+"file": "warm-piano-bell.mp3",
+"durMs": "3901",
+"syncMs": "0",
+"loop": "false",
+"title": "Warm Piano Bell"
+},
+{
+"name": "waterdrop-ui-click",
+"file": "waterdrop-ui-click.mp3",
+"durMs": "581",
+"syncMs": "0",
+"loop": "false",
+"title": "Waterdrop UI Click"
+},
+{
+"name": "where-time-stands-still",
+"embedded": false,
+"download": "https://soundza.com/soundkit/where-time-stands-still.mp3"
+},
+{
+"name": "where-was-i",
+"embedded": false,
+"download": "https://soundza.com/soundkit/where-was-i.mp3"
+},
+{
+"name": "white-noise-riser-1",
+"file": "white-noise-riser-1.mp3",
+"durMs": "6897",
+"syncMs": "4920",
+"loop": "false",
+"title": "White Noise Riser 1"
+},
+{
+"name": "white-noise-sweep",
+"file": "white-noise-sweep.mp3",
+"durMs": "270",
+"syncMs": "null",
+"loop": "false",
+"title": "White Noise Sweep"
+},
+{
+"name": "whoosh-for-whip-zoom",
+"file": "whoosh-for-whip-zoom.mp3",
+"durMs": "2131",
+"syncMs": "0",
+"loop": "false",
+"title": "Whoosh For Whip Zoom"
+},
+{
+"name": "wrong-answer-buzzer-long",
+"file": "wrong-answer-buzzer-long.mp3",
+"durMs": "1097",
+"syncMs": "null",
+"loop": "false",
+"title": "Wrong Answer Buzzer Long"
+},
+{
+"name": "wrong-answer-buzzer",
+"file": "wrong-answer-buzzer.mp3",
+"durMs": "279",
+"syncMs": "null",
+"loop": "false",
+"title": "Wrong Answer Buzzer Short"
+}
+]

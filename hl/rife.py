@@ -80,16 +80,16 @@ def output_timeline(dur, keys, fps):
     return out
 
 
-def _read_frames(src, start, end, w, h, fps):
+def _read_frames(src, start, end, w, h, fps, pre=None):
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{start:.3f}", "-i", str(src), "-t", f"{end - start:.3f}",
-           "-vf", f"fps={fps},scale={w}:{h}:flags=lanczos,format=rgb24", "-f", "rawvideo", "-"]
+           "-vf", (pre + "," if pre else "") + f"fps={fps},scale={w}:{h}:flags=lanczos,format=rgb24", "-f", "rawvideo", "-"]
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout
     n = len(raw) // (w * h * 3)
     return np.frombuffer(raw[: n * w * h * 3], np.uint8).reshape(n, h, w, 3)
 
 
 def retime(src, start, end, out, keys, width=1920, height=1080, fps=30, budget=None,
-           shutter=0.5, quality=18, keep_frames=False, log=print):
+           shutter=0.5, quality=18, keep_frames=False, log=print, pre=None):
     """Render [start,end] of src through an eased speed curve with RIFE in-betweens.
 
     shutter: 0 = crisp frames; 0.5 = 180-degree shutter (blend 2 interpolated sub-samples across half
@@ -100,13 +100,13 @@ def retime(src, start, end, out, keys, width=1920, height=1080, fps=30, budget=N
     out = Path(out)
     work = Path(str(out) + ".frames")
     work.mkdir(parents=True, exist_ok=True)
-    meta = json.loads(json.dumps({"src": str(src), "start": start, "end": end, "keys": keys, "w": width, "h": height, "fps": fps, "shutter": shutter}))
+    meta = json.loads(json.dumps({"src": str(src), "start": start, "end": end, "keys": keys, "w": width, "h": height, "fps": fps, "shutter": shutter, "pre": pre}))
     mf = work / "meta.json"
     if mf.exists() and json.loads(mf.read_text()) != meta:
         shutil.rmtree(work); work.mkdir(parents=True)
     mf.write_text(json.dumps(meta))
 
-    frames = _read_frames(src, start, end, width, height, fps)
+    frames = _read_frames(src, start, end, width, height, fps, pre)
     nsrc = len(frames)
     times = output_timeline(nsrc / fps, keys, fps)
     cache = {}

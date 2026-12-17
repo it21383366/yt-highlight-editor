@@ -119,15 +119,15 @@ T.chapter={dur:2.8,init(p){
 // 3. CASH / PROGRESS COUNTER — odometer digits roll on each change, glow pulse, delta pops.
 T.counter={dur:6,init(p){
   this.ev=p.events||[{t:0,value:0}];this.dur=p.dur||this.dur;this.label=p.label||'CASH';
-  this.g=$('div',{right:W*0.035+'px',top:H*0.045+'px',textAlign:'right'});
+  this.g=$('div',p.side==='left'?{left:W*0.035+'px',top:H*0.06+'px',textAlign:'left'}:{right:W*0.035+'px',top:H*0.045+'px',textAlign:'right'});
   this.lab=$('div',{position:'relative',font:`${H*0.022}px ${BR.tag}`,letterSpacing:'0.3em',color:BR.paper,opacity:.85},this.g,this.label);
-  this.box=$('div',{position:'relative',display:'flex',justifyContent:'flex-end',font:`${H*0.06}px ${BR.head}`,color:'#fff',lineHeight:H*0.08+'px',textShadow:'0 3px 14px rgba(0,0,0,.55)',height:H*0.08+'px',overflow:'hidden',webkitMaskImage:'linear-gradient(180deg,transparent 0%,#000 24%,#000 80%,transparent 100%)'},this.g);
+  this.box=$('div',{position:'relative',display:'flex',justifyContent:p.side==='left'?'flex-start':'flex-end',font:`${H*0.06}px ${BR.head}`,color:'#fff',lineHeight:H*0.08+'px',textShadow:'0 3px 14px rgba(0,0,0,.55)',height:H*0.08+'px',overflow:'hidden',webkitMaskImage:'linear-gradient(180deg,transparent 0%,#000 24%,#000 80%,transparent 100%)'},this.g);
   this.delta=$('div',{position:'relative',font:`700 ${H*0.03}px ${BR.sub}`,color:BR.c,opacity:0,textShadow:'0 2px 10px rgba(0,0,0,.6)'},this.g);
   this.cols=[];
 },valAt(t){let v=this.ev[0].value,prev=v,tc=-1;for(const e of this.ev){if(t>=e.t){prev=v;v=e.value;tc=e.t;}}return {v,prev,tc};},
 seek(t){
   const ent=E.outExpo(P(t,0,0.6)),ex=E.inExpo(P(t,this.dur-0.4,0.4));
-  this.g.style.opacity=ent*(1-ex);this.g.style.transform=`translateX(${(1-ent)*60+ex*60}px)`;
+  this.g.style.opacity=ent*(1-ex);const sg=PR.side==='left'?-1:1;this.g.style.transform=`translateX(${sg*((1-ent)*60+ex*60)}px)`;
   const {v,prev,tc}=this.valAt(t);const u=tc>=0?E.outExpo(P(t,tc,0.9)):1;
   const shown=fmt(v),old=fmt(prev);
   if(this.cols.length!==shown.length){this.box.innerHTML='';this.cols=[];for(let i=0;i<shown.length;i++){const c=document.createElement('div');c.style.cssText="position:relative;display:flex;flex-direction:column;align-self:flex-start;flex:none";this.box.appendChild(c);this.cols.push(c);}}
@@ -140,7 +140,7 @@ seek(t){
     else{c.innerHTML=`<div style="height:${H*0.08}px;overflow:hidden">${b===' '?'':b}</div>`;c.style.transform='none';}});
   const pulse=tc>=0?Math.exp(-4*Math.max(0,t-tc)):0;
   this.box.style.textShadow=`0 0 ${pulse*28}px ${BR.c}, 0 3px 14px rgba(0,0,0,.55)`;
-  this.box.style.transform=`scale(${1+0.08*pulse*Math.sin(Math.min(Math.PI,(t-tc)*9))})`;this.box.style.transformOrigin='right center';
+  this.box.style.transform=`scale(${1+0.08*pulse*Math.sin(Math.min(Math.PI,(t-tc)*9))})`;this.box.style.transformOrigin=(PR.side==='left'?'left':'right')+' center';
   if(tc>0&&t-tc<1.8){const dv=v-prev,du=P(t,tc,0.35),dout=P(t,tc+1.2,0.6);this.delta.textContent=(dv>=0?'+':'-')+fmt(Math.abs(dv)).slice(0);
     this.delta.style.opacity=E.outCubic(du)*(1-dout);this.delta.style.transform=`translateY(${(1-E.outBack(du))*-14+dout*-10}px)`;}
   else this.delta.style.opacity=0;
