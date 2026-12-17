@@ -53,8 +53,8 @@ clips = [
         {"t": 4674.0, "sfx": "cinematic-braam", "gain": -7}, {"t": 4674.0, "mark": "open_hit"}]),
     C(4912.5, 4917.5, tin="flash", events=[{"t": 4913.0, "push": 1.06}, {"t": 4915.5, "mark": "open_mp"}]),
     # ================= TITLE
-    C(1499.5, 1506.0, tin="flash", events=[{"t": 1499.7, "mark": "title"}, {"t": 1499.7, "sfx": "cinematic-braam", "gain": -9},
-        {"t": 1499.7, "push": 1.05}, {"t": 1499.7, "gfx": "episode_title", "params": {"title": "13–1, Then Ascent", "tag": "VALORANT  ·  RANKED  ·  IRON 3",
+    C(1161.0, 1167.5, tin="flash", events=[{"t": 1161.2, "mark": "title"}, {"t": 1161.2, "sfx": "cinematic-braam", "gain": -9},
+        {"t": 1161.2, "push": 1.05}, {"t": 1161.2, "gfx": "episode_title", "params": {"title": "13–1, Then Ascent", "tag": "VALORANT  ·  RANKED  ·  IRON 3",
                                                         "sub": "Two maps. One night.", "dur": 4.4}}]),
     # ================= 01 BIND
     C(1012.0, 1026.0, tin="whip", jcut=0.3, events=[{"t": 1012.2, "mark": "bind"}, {"t": 1012.0, "sfx": "whoosh-for-whip-zoom", "gain": -9},
