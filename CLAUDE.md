@@ -11,6 +11,7 @@ my style; follow what the YouTube audience and algorithm need."* So you decide p
 titles. You still follow the rules in `docs/`. They exist so results stay consistent across sessions.
 
 ## Read these first (in order)
+**Pending upgrade:** `draft/` holds the premium-quality research and plan (2026-12-17). It has not been adopted yet; read `draft/README.md` and check with the owner before building from it.
 0. `docs/PRODUCTION_SYSTEM_PLAN.md`: current architecture, what is DONE/BUILT/PLANNED, roadmap.
    `docs/EDITING_RESEARCH.md`: research + house editing style (v3 produced edits).
 1. `docs/WORKFLOW.md`: the exact per-stream procedure. Follow it step by step.
