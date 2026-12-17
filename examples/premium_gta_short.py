@@ -16,7 +16,7 @@ CAP = lambda text, per=0.22, dur=2.2: {"gfx": "caption", "params": {"text": text
 clips = [
     # payoff first (frame 1 = car upside down mid-air), then rewind to the start of the story
     C(752, 759.9, 760.9, ramp=[[0, 0.3], [1.0, 0.3]], events=[{"t": 759.9, **CAP("It's a rental.", 0.2, 1.9)}, {"t": 759.9, "dip": 0.0}]),
-    C(752, 753.0, 760.9, reverse=True, speed=7.0, events=[{"t": 760.9, "sfx": "record-rewind-whoosh", "gain": -7}]),
+    C(752, 755.6, 760.9, reverse=True, speed=5.0, events=[{"t": 760.9, "sfx": "record-rewind-whoosh", "gain": -7}]),
     C(712, 712.5, 716.0, tin="flash", events=[{"t": 712.7, **CAP("Rental Lambo. Day 1.", 0.2, 2.4)}, {"t": 712.5, "mark": "story"}]),
     C(712, 722.0, 727.4, events=[{"t": 723.2, "punch": 1.08}]),
     C(530, 538.0, 544.5, tin="whip", events=[{"t": 538.0, "sfx": "fast-cloth-whoosh", "gain": -10}, {"t": 540.5, "punch": 1.07}]),
@@ -58,5 +58,5 @@ tl = WORK / "timeline.mp4"
 P.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(WORK / "list.txt"), "-c", "copy", str(tl)])
 fxv = P.fx_pass(edl, info, events, tl, WORK / "fx.mp4", W, H, 0.0)
 audio = P.build_audio(edl, info, events, total, WORK, 0.0)
-P.master_vertical(fxv, audio, files, OUT)
+P.master_vertical(fxv, audio, files, OUT, tag="GTA 6  ·  PAWN SHOP SPREE  ·  EP 1")
 print("DONE", OUT)

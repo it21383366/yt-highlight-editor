@@ -29,6 +29,7 @@ from . import audio2 as A
 from . import rife
 
 FPS = 30
+REPO_FONTS = Path(__file__).resolve().parent.parent / 'assets' / 'fonts' / 'ofl'
 
 
 def run(cmd):
@@ -348,7 +349,7 @@ def render(edl, work, out, log=print):
     return master(edl, fxv, audio, gfx, out, OW, OH, edl.get("grade", "vice"), log=log), info, events, total
 
 
-def master_vertical(fx_video, audio, graphics, out, grade="vice", crop=(160, 0, 960, 720), crf=17, log=print):
+def master_vertical(fx_video, audio, graphics, out, grade="vice", crop=(160, 0, 960, 720), crf=17, log=print, tag=None):
     """Shorts 1080x1920: sharp 4:3 gameplay band in the middle over a blurred, darkened fill of the same frame."""
     x, y, w, h = crop
     fh = int(round(1080 * h / w / 2)) * 2
@@ -357,7 +358,10 @@ def master_vertical(fx_video, audio, graphics, out, grade="vice", crop=(160, 0, 
     chain = [f"[0:v]split[a][b]",
              f"[a]scale=-2:1920:flags=bilinear,crop=1080:1920,boxblur=28:3,eq=brightness=-0.16:saturation=0.75[bg]",
              f"[b]crop={w}:{h}:{x}:{y},scale=1080:{fh}:flags=lanczos,cas=strength=0.6,{g}[fg]",
-             f"[bg][fg]overlay=0:{top},format=yuv420p[b0]"]
+             f"[bg][fg]overlay=0:{top},format=yuv420p" + (
+                 f",drawbox=x=(iw-620)/2:y={top + fh + 120}:w=620:h=6:color=0xFF3D8B@0.9:t=fill,"
+                 f"drawtext=fontfile={REPO_FONTS}/SairaCondensed-Bold.ttf:text='{tag}':fontsize=44:fontcolor=0xFFF4E6:"
+                 f"x=(w-tw)/2:y={top + fh + 150}:shadowcolor=black@0.6:shadowx=0:shadowy=3" if tag else "") + "[b0]"]
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(fx_video), "-i", str(audio)]
     for gf in graphics:
         cmd += ["-i", str(gf["file"])]

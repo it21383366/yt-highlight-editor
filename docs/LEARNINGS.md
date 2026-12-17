@@ -90,3 +90,17 @@ Format: date · stream/game · length · what worked · what was wrong · change
   motion blur → ProRes 4444 alpha. Gotchas: flex children shrink (odometer digits vanished → flex:none);
   white light-sweep on white text is invisible; label box measured while width 0 collapses (abs inner).
 - Demo: "Premium engine test 1" (titles before/after + slow-mo side-by-side) sent to owner. Waiting on feedback.
+
+## 2026-12-17: Premium test 2 (real music + SFX, 5-min long + Short)
+- Built `hl/audio2.py` + `hl/premium.py`: CC0 music cut to picture (drops anchored to story beats), CC0 SFX
+  synced to peaks, Silero VAD ducking, varispeed audio on slow-mo, -14 LUFS master.
+- Bug: a music anchor that lands before the track start gave a negative offset and a 16 s silent gap.
+  Fixed: fall back to the next drop that fits. Always listen/plot the music stem before mastering.
+- RIFE on 2 cloud cores can OOM when another render runs in parallel; it resumes from saved frames, but
+  run heavy steps one at a time.
+- Render cost on 2 cores: 5-min long ~1 h total (master encode alone ~33 min at 2560x1440 crf 17 → ~1 GB).
+  Files over ~400 MB cannot go through outputs/commit: split for the Mac, send a 1080p preview to chat.
+- Short: reverse-rewind at 7x looked like noise; 5x over a shorter span reads better. Added a bottom
+  series tag under the 4:3 band so the lower third isn't empty.
+- QC results: long -14.1 LUFS / -0.8 dBTP (AAC overshoot; acceptable, aim -1.5 limiter next time),
+  Short -14.0 LUFS.

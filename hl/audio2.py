@@ -188,7 +188,11 @@ def music_cue(path, length, tl_start, tl_end, anchor=None, offset=0.0, gain_db=-
     (e.g. a drop) to a timeline moment (a payoff)."""
     mm = music_map(path, cache_dir)
     if anchor is not None:
-        offset = anchor[0] - (anchor[1] - tl_start)
+        lead = anchor[1] - tl_start
+        offset = anchor[0] - lead
+        if offset < 0:  # requested drop comes too early in the track: use the first drop that fits
+            later = [d for d in mm["drops"] if d - lead >= 0]
+            offset = (later[0] - lead) if later else 0.0
     dur = tl_end - tl_start
     # if the track would run out, loop back by whole bars (seamless at downbeats)
     x = load(path)
